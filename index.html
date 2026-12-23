@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>咪咪</title>
+<meta name="claude:search" content="咪咪，中文網頁小賭場：全黑白的極簡牌桌，莊家是一隻線條畫的麻糬貓，眼睛會跟著手指或游標看。首頁每張牌是一個遊戲，目前有 21 點，轉盤即將推出，所有遊戲共用同一份籌碼，每天台灣時間午夜後可以叫醒睡著的貓領 5000 小魚乾，發牌前自己決定下注多少，可沿用上局或 All in，拿到五張沒爆直接贏。Blackjack against a line-drawn cat dealer, black and white.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&family=Saira+Condensed:wght@400;600&display=swap">
+<style>
+/* 只用黑、白、灰；唯一的亮點是「碰到的地方會亮」 */
+:root{color-scheme:dark;--dim:#9a9a9a;--line:#3d3d3d;--num:"Saira Condensed","Noto Sans TC",sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{background:#000}
+body{margin:0;color:#fff;font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+h1,h2,p{margin:0}h1,h2{font-weight:900;line-height:1.15}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+/* 按鍵：白色從碰到的位置擴散，文字自動反白 */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:4px;background:#000;color:#fff;font:500 16px/1 "Noto Sans TC",system-ui,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .12s,border-color .2s}
+.btn::before{content:"";position:absolute;left:var(--x,50%);top:var(--y,50%);width:var(--d,600px);height:var(--d,600px);margin:calc(var(--d,600px)/-2) 0 0 calc(var(--d,600px)/-2);border-radius:50%;background:#fff;transform:scale(0);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.btn span{position:relative;color:#fff;mix-blend-mode:difference}
+.btn.lit::before{transform:scale(1)}
+.btn.lit{border-color:#fff}
+.btn:active,.btn.down{transform:scale(.96)}
+.btn:disabled{color:#555;border-color:#222;cursor:default;transform:none}.btn:disabled span{color:#666}.btn:disabled::before{transform:scale(0)}
+/* 籌碼圖示：線條魚 */
+.fish{height:.62em;width:1.11em;margin-right:.22em;fill:none;stroke:#fff;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;overflow:visible}.fish circle{fill:#fff;stroke:none}
+/* 莊家貓：一團側坐、轉頭看你的麻糬。臉依心情更換，尾巴慢慢擺 */
+.cat{display:block;cursor:pointer;user-select:none;-webkit-user-select:none}
+.cat svg{display:block;width:100%;overflow:visible;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.cat .blob{fill:#000;transform-origin:126px 170px;transition:transform .15s}
+.cat .f{fill:#fff;stroke:none}
+.cat .face{transition:transform .18s ease-out}
+.cat .tail{transform-origin:216px 160px;animation:tail 4.5s ease-in-out infinite alternate}
+.cat[data-mood=wow] .tail{animation-duration:.5s}.cat[data-mood=happy] .tail{animation-duration:1.1s}
+.cat .lid{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+.cat .love{animation:love .9s ease-out both}
+.cat .all{transform-origin:126px 170px;transition:transform .15s}
+.cat:active .all{transform:scale(1.05,.9)}
+.cat.hop .all{animation:hop .45s}
+@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
+@keyframes tail{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@keyframes love{from{transform:translateY(14px);opacity:0}40%{opacity:1}to{transform:translateY(-6px);opacity:0}}
+.cat[data-mood=sleep] .all{animation:breathe 1.9s ease-in-out infinite alternate}
+.cat[data-mood=sleep] .tail{animation-duration:8s}
+.cat .drool{fill:#000;stroke-width:3;transform-origin:97px 107px;animation:drool 3.4s ease-in-out infinite}
+.dream{animation:float 2.6s ease-in-out infinite alternate}.dream .cloud,.dream .basket{fill:#000}.dream .little{stroke-width:3}.dream .little .basket{stroke-width:3}
+.cat.pop .dream{animation:none}.cat.pop .dream>*{display:none}
+.burst{animation:burst .4s ease-out both}
+.cat.jump .all,.cat.jump .tail{animation:jump .55s cubic-bezier(.2,.7,.3,1)}
+.flyer{position:fixed;left:0;top:0;z-index:9;pointer-events:none;font-size:44px;line-height:0}
+@keyframes breathe{from{transform:scale(1,1)}to{transform:scale(1.025,.955)}}
+@keyframes drool{0%{transform:scale(.7,.25)}70%,85%{transform:scale(1,1.15)}100%{transform:scale(.7,.25)}}
+@keyframes float{from{transform:translateY(3px)}to{transform:translateY(-4px)}}
+@keyframes burst{from{transform:scale(.75);opacity:1}to{transform:scale(1.25);opacity:0}}
+@keyframes jump{0%{transform:scale(1.08,.8)}35%{transform:translateY(-34px) scale(.95,1.1)}75%{transform:scale(1.06,.9)}}
+@keyframes hop{25%{transform:scale(1.07,.86)}60%{transform:scale(.96,1.07)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ 首頁 ============ -->
+<style>
+#v-home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:36px 16px 48px}
+#v-home h1{font-size:clamp(36px,8vw,60px);text-align:center}
+#v-home>p{color:var(--dim)}
+#v-home .cat{width:min(74vw,350px);margin-top:14px;transition:margin-top .5s ease-in-out;outline-offset:10px}
+#v-home .cat.asleep{margin-top:min(23vw,106px)}
+#purse{display:flex;align-items:center;margin-top:14px;font:600 44px/1 var(--num);font-variant-numeric:tabular-nums}#purse b{font-weight:600}
+.edge{width:100vw;height:1px;background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent)}
+#games{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;width:100%;max-width:1080px;perspective:900px}
+#games li{width:min(210px,calc(50% - 9px))}
+.game{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:5/7;border-radius:12px;padding:14px;text-decoration:none;color:#000;background:#fff;transition:transform .2s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1))}
+.game::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 150px at var(--x,50%) var(--y,50%),#0000 0,#0003 100%);opacity:0;transition:opacity .2s}
+.game.lit::after{opacity:1}
+.game .big{font:600 clamp(80px,24vw,124px)/.8 var(--num);letter-spacing:-.03em;margin-top:6px}
+.game svg{position:absolute;right:14px;top:50%;width:34%}
+.name b{display:block;font-weight:900;font-size:26px;line-height:1.2}
+.name small{font-size:14px;color:#555}
+.game .wheel{position:static;width:92%;margin:0 auto;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}.wheel .f{fill:#fff;stroke:none}
+.spin{transform-origin:60px 70px;transition:transform 2.4s cubic-bezier(.12,.75,.15,1)}
+.soon{width:100%;background:#000;color:#fff;border:1px solid #777;font:inherit;text-align:left;cursor:pointer;align-items:stretch}.soon small{color:var(--dim)}
+.soon::after{background:radial-gradient(circle 130px at var(--x,50%) var(--y,50%),#fff3,#0000)}
+</style>
+<main id="v-home">
+<h1 tabindex="-1">咪咪</h1>
+<p id="line">挑一張牌，跟咪咪玩一局。</p>
+<div id="purse" aria-label="籌碼餘額"></div>
+<span class="cat" id="mimi" data-mood="idle" role="button" tabindex="0" aria-label="咪咪"></span>
+<div class="edge"></div>
+<ul id="games"></ul>
+</main>
+
+<!-- ============ 21 點 ============ -->
+<style>
+#v-blackjack{--w:min(16vw,11.8vh,104px);min-height:100vh;min-height:100dvh;max-width:760px;margin:auto;padding:12px 16px 20px;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px}
+.bar h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.money{margin-left:auto;text-align:right;position:relative;font:600 40px/1 var(--num);font-variant-numeric:tabular-nums}
+.money small{display:block;font:400 13px/1.3 "Noto Sans TC",sans-serif;color:var(--dim)}
+.money.long{font-size:28px}
+#delta{position:absolute;right:34px;top:-3px;font-size:20px;white-space:nowrap;opacity:0}
+#delta.go{animation:rise 1.5s ease-out}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}15%,65%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+.seat{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px 0}
+.who{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--dim);min-height:46px}
+.who b{font:600 36px/1 var(--num);color:#fff}
+.who .cat{width:118px}.who .cat svg{stroke-width:5.5}
+.top{gap:16px;margin-bottom:-8px;position:relative;z-index:1}.top b{position:absolute;left:calc(50% + 74px);bottom:12px}
+.hand{display:flex;gap:8px;justify-content:center;height:calc(var(--w)*1.42)}
+.pc,.slot{width:var(--w);height:calc(var(--w)*1.42);border-radius:calc(var(--w)*.09);flex:none;position:relative}
+.slot{border:1px dashed #333}
+.pc{background:#fff;color:#000;transition:transform .16s}
+.pc:hover{transform:translateY(-6px)}
+.pc i{position:absolute;left:9%;top:5%;font:600 calc(var(--w)*.46)/1 var(--num)}
+.pc svg{position:absolute;right:10%;bottom:8%;width:46%}
+.pip{fill:#000;stroke:#000;stroke-width:7;stroke-linejoin:round}.pip.h{fill:none}
+.pc.down{background:#000;border:1px solid #fff;background-image:repeating-linear-gradient(45deg,#0000 0 6px,#444 6px 7px),repeating-linear-gradient(-45deg,#0000 0 6px,#444 6px 7px)}
+.many>*+*{margin-left:calc(var(--w)*-.5);box-shadow:-1px 0 0 #000}
+.new{animation:deal .32s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes deal{from{transform:translateY(-70px) rotate(6deg);opacity:0}}
+.flip{animation:flip .4s ease-out backwards}
+@keyframes flip{from{transform:rotateY(90deg)}}
+.say{min-height:58px;display:grid;place-content:center;text-align:center;border-block:1px solid #222}
+#msg{font-weight:900;font-size:24px;line-height:1.3}#msg.quiet{font-weight:400;font-size:16px;color:var(--dim)}
+.desk{min-height:176px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.bets{display:grid;gap:8px}
+.bets div{display:flex;gap:8px}
+.bets .btn{flex:1;padding:0 4px;font-size:15px}
+.bets .num{font:600 20px/1 var(--num)}
+#bet{width:36%;flex:none;min-height:44px;background:#000;color:#fff;border:1px solid #777;border-radius:4px;text-align:center;font:600 26px/1 var(--num);appearance:textfield;-moz-appearance:textfield}
+#bet::-webkit-inner-spin-button{display:none}
+#stake{text-align:center;color:var(--dim)}#stake b{color:#fff;font:600 30px/1.2 var(--num);margin-left:8px}
+.acts{display:flex;gap:10px}
+.acts .btn{flex:1;min-height:58px;font-size:20px;border-color:#777}
+#tally{text-align:center;color:var(--dim);font-size:14px;margin-top:8px;min-height:1.6em}
+dialog{background:#000;color:#fff;border:1px solid #777;border-radius:8px;padding:22px;width:min(480px,calc(100vw - 32px));max-height:86vh;overflow:auto}
+dialog::backdrop{background:#000c}
+dialog h2{font-size:26px}dialog ul{padding-left:1.2em;margin:12px 0 20px}dialog li{margin:7px 0}
+dialog div{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<main id="v-blackjack" hidden>
+<div class="bar"><a class="btn" href="#home"><span>首頁</span></a><button class="btn" id="rules"><span>規則</span></button><h1 tabindex="-1">21 點</h1>
+<div class="money"><small>籌碼</small><span id="fish"></span><span id="chips"></span><span id="delta" aria-hidden="true"></span></div></div>
+<section class="seat" aria-label="莊家">
+<div class="who top"><span class="cat" id="face" data-mood="idle" role="img" aria-label="莊家貓"></span><b id="dt"></b></div>
+<div class="hand" id="dh"></div>
+</section>
+<div class="say" aria-live="polite"><p id="msg"></p></div>
+<section class="seat" aria-label="你">
+<div class="hand" id="ph"></div>
+<div class="who"><span>你</span><b id="pt"></b></div>
+</section>
+<div class="desk">
+<div class="bets" id="bets"><div><input id="bet" type="number" inputmode="numeric" min="100" step="100" aria-label="下注金額"><button class="btn num" data-add="100"><span>+100</span></button><button class="btn num" data-add="500"><span>+500</span></button><button class="btn num" data-add="1000"><span>+1000</span></button></div>
+<div><button class="btn" id="b0"><span>清除</span></button><button class="btn" id="blast"><span>沿用上局</span></button><button class="btn" id="bhalf"><span>一半</span></button><button class="btn" id="ball"><span>All in</span></button></div></div>
+<p id="stake" hidden>這局下注<b id="stakeN"></b></p>
+<div class="acts">
+<button id="deal" class="btn"><span>發牌</span></button><button id="reset" class="btn" hidden><span>重新開始</span></button>
+<button id="hit" class="btn" hidden><span>加牌</span></button><button id="stand" class="btn" hidden><span>站牌</span></button><button id="double" class="btn" hidden><span>雙倍</span></button>
+</div>
+</div>
+<p id="tally"></p>
+<dialog id="book" aria-labelledby="bookh"><h2 id="bookh">規則</h2><ul>
+<li>比誰接近 21 點，超過 21 就爆牌輸掉；同點退回賭注。</li>
+<li>發牌前決定下注多少，最少 100，最多全部籌碼。每局用一副新牌。</li>
+<li>前 2 張可以雙倍：下注變兩倍，只再拿 1 張；籌碼不夠兩倍就不能用。</li>
+<li>頭 2 張就 21 點，贏下注的 1.5 倍；莊家頭 2 張 21 點，你輸掉下注。</li>
+<li>拿到第 5 張還沒爆，直接贏。</li></ul>
+<div><button class="btn" id="shut"><span>關閉</span></button><button class="btn" id="wipe"><span>重設籌碼和戰績</span></button></div></dialog>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const num=v=>v.toLocaleString('en-US'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const PIP=['M50 10L86 48C106 74 72 92 54 72L62 92H38L46 72C28 92-6 74 14 48Z','M50 90L14 50C-6 26 26 2 50 28C74 2 106 26 86 50Z','M50 8L84 50 50 92 16 50Z','M46 66C36 86 6 78 10 56C13 42 26 38 36 43C24 22 38 8 50 8C62 8 76 22 64 43C74 38 87 42 90 56C94 78 64 86 54 66L62 92H38Z'];
+const pip=s=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path class="pip${s==1||s==2?' h':''}" d="${PIP[s]}"/></svg>`;
+
+/* ===== 錢包：所有遊戲共用這一份籌碼 ===== */
+const START=10000,FISH='<svg class="fish" viewBox="0 0 50 28" aria-hidden="true"><path d="M3 14C10 3 25 2 35 13L47 4Q43 14 47 24L35 15C25 26 10 25 3 14Z"/><path d="M19 8q4 6 0 12"/><circle cx="11.5" cy="12" r="1.9"/></svg>';
+let W=load('wallet',null);
+if(!W||!Number.isFinite(W.chips)){const c=load('bjlive',null)?.L?.chips;W={chips:Number.isFinite(c)?c:START}} // 接手舊版存在 21 點裡的籌碼
+
+/* ===== 遊戲清單：之後加新遊戲，在這裡加一筆，再做一個 <main id="v-遊戲id"> ===== */
+const WHEEL='<svg class="wheel" viewBox="0 0 120 128" aria-hidden="true"><g class="spin"><circle cx="60" cy="70" r="52"/><circle cx="60" cy="70" r="43"/>'+[...Array(12)].map((_,i)=>`<path d="M60 58V27" transform="rotate(${i*30} 60 70)"/>`).join('')+[0,3,6,9].map(i=>`<path class="f" d="M60 32l4 6-4 6-4-6z" transform="rotate(${i*30+15} 60 70)"/>`).join('')+'<circle cx="60" cy="70" r="12"/><circle class="f" cx="60" cy="70" r="3.5"/></g><path class="f" d="M52 4H68L60 20Z"/></svg>';
+const GAMES=[{id:'blackjack',big:'21',art:pip(0),name:'21 點',line:'開始玩'},
+ {id:'roulette',art:WHEEL,name:'轉盤',line:'即將推出',soon:true}];
+
+/* ===== 21 點：牌局規則 ===== */
+const val=c=>Math.min(c.r,10);
+function total(h){let s=h.reduce((a,c)=>a+val(c),0);return s+(s<=11&&h.some(c=>c.r==1)?10:0)}
+function deck(){const d=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({r,s});for(let i=51;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}return d}
+const hardTotal=h=>h.reduce((a,c)=>a+val(c),0);
+function start(bet){const d=deck(),g={bet,m:1,d,p:[d.pop(),d.pop()],q:[d.pop(),d.pop()],ok:true,end:null};
+ const a=total(g.p)==21,b=total(g.q)==21;
+ if(a||b)g.end=a&&b?['push',0,'雙方天然 21 點，和局',1]:a?['win',Math.floor(bet*1.5),'天然 21 點，贏 1.5 倍',1]:['lose',-bet,'莊家天然 21 點',1];
+ return g}
+function finish(g){const p=total(g.p);
+ while(total(g.q)<17||(total(g.q)==17&&hardTotal(g.q)==7))g.q.push(g.d.pop());
+ const q=total(g.q),w=g.bet*g.m;
+ g.end=q>21?['win',w,'莊家爆牌，你贏']:p>q?['win',w,'你贏了']:p<q?['lose',-w,'你輸了']:['push',0,'和局，退回賭注']}
+function act(g,a){
+ if(a=='stand')return finish(g);
+ if(a=='double')g.m=2;
+ g.p.push(g.d.pop());const p=total(g.p);
+ if(p>21)g.end=['lose',-g.bet*g.m,'爆牌，你輸了'];
+ else if(a=='double')finish(g);
+ else if(g.p.length>=5)g.end=['win',g.bet,'五張免戰，直接贏！',1];
+ else if(p==21&&!(g.p.length==4&&hardTotal(g.p)<=11))finish(g)}
+
+const blank=()=>({n:0,win:0,lose:0,push:0,cw:0,cl:0,five:0,nat:0});
+function record(S,g){const[r,m,t,skip]=g.end;S.n++;S[r]++;W.chips+=m;
+ if(t.startsWith('五張'))S.five++;if(t.includes('天然'))S.nat++;
+ if(!skip&&r!='push'&&g.ok)S[r=='win'?'cw':'cl']++}
+
+let waking=false; // 咪咪正在被叫醒
+/* ===== 莊家貓的表情：每種心情只換眼睛和嘴 ===== */
+const MOUTH='<path d="M77 103q5.5 9 11 0q5.5 9 11 0"/>',dot=(x,rr=5.5)=>`<circle class="f lid" cx="${x}" cy="92" r="${rr}"/>`;
+const CAT={idle:dot(70)+dot(106)+MOUTH,
+ happy:'<path d="M62 95q8-11 16 0M98 95q8-11 16 0"/><path class="f" d="M77 103H99Q98 117 88 117Q78 117 77 103Z"/>',
+ sad:'<path d="M63 86l12 6-12 6M113 86l-12 6 12 6"/><path d="M80 110q8-8 16 0"/>',
+ push:'<path d="M62 93h16M98 93h16"/><path d="M82 106h12"/>',
+ wow:'<circle cx="69" cy="90" r="11"/><circle cx="107" cy="90" r="11"/><circle class="f" cx="69" cy="90" r="3.5"/><circle class="f" cx="107" cy="90" r="3.5"/><ellipse class="f" cx="88" cy="110" rx="4" ry="5.5"/>',
+ sleep:'<path d="M61 95q8 7 17 0M98 95q8 7 17 0"/><path d="M79 105q9 9 18 0"/><path class="drool" d="M97 107C95 116 91 120 91 125a6 6 0 0 0 12 0C103 120 99 116 97 107Z"/>',
+ pet:'<path d="M62 90q8 9 16 0M98 90q8 9 16 0"/>'+MOUTH+'<path class="f love" d="M152 52L141 40C134 32 144 22 152 31C160 22 170 32 163 40Z"/>'};
+const BODY='<svg viewBox="0 0 280 172" aria-hidden="true"><path class="tail" d="M214 160C252 166 264 134 250 110C238 90 246 62 268 66C280 70 274 84 264 80"/><g class="all"><path class="blob" d="M36 166C14 126 26 84 52 71L55 45Q57 38 62 43L77 61Q88 58 100 61L116 43Q121 38 123 45L127 71C146 82 168 70 190 80C224 96 232 136 219 166Q217 170 211 170H42Q38 170 36 166Z"/><g class="face"></g></g></svg>';
+function mood(el,m){el.dataset.mood=m;if(!el.firstElementChild)el.innerHTML=BODY;el.querySelector('.face').innerHTML=CAT[m]}
+for(const el of document.querySelectorAll('.cat')){mood(el,'idle');let back=0,was='idle';
+ el.addEventListener('click',()=>{if(el.id=='mimi'&&(waking||el.classList.contains('asleep')))return wake();if(!back)was=el.dataset.mood;clearTimeout(back);mood(el,'pet');el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');back=setTimeout(()=>{back=0;if(el.dataset.mood=='pet')mood(el,was)},900)})}
+
+/* ===== 21 點：畫面 ===== */
+const MIN=100;
+let bet=MIN,G=null,L=blank(),seen=[0,0],timer=0,rolling=0,shown=0,busy=false,readyAt=0;
+{const s=load('bjlive',null);if(s&&s.L){L=Object.assign(blank(),s.L);G=s.G||null;if(G&&!G.end&&!L.last)G=null;bet=Number.isFinite(s.bet)?s.bet:MIN}}
+const face=(c,cls,ms)=>`<span class="pc ${cls}" style="animation-delay:${ms}ms" role="img" aria-label="${'黑桃 紅心 方塊 梅花'.split(' ')[c.s]}${['A',2,3,4,5,6,7,8,9,10,'J','Q','K'][c.r-1]}"><i>${['A',2,3,4,5,6,7,8,9,10,'J','Q','K'][c.r-1]}</i>${pip(c.s)}</span>`;
+function put(id,html,n){$(id).innerHTML=html;$(id).classList.toggle('many',n>5)}
+function roll(to){cancelAnimationFrame(rolling);const from=shown,t0=performance.now();if(calm.matches||from==to){shown=to;$('chips').textContent=num(to);return}
+ const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/500));shown=Math.round(from+(to-from)*(1-(1-k)**3));$('chips').textContent=num(shown);if(k<1)rolling=requestAnimationFrame(f)};rolling=requestAnimationFrame(f)}
+const label=(id,t)=>{$(id).firstElementChild.textContent=t};
+function say(t,quiet){$('msg').textContent=t;$('msg').className=quiet?'quiet':''}
+const keep=()=>{save('bjlive',{L,G,bet});save('wallet',W)};
+// 下注：0 或 100 以上，最多全部籌碼
+function setBet(v){v=Math.floor(+v)||0;bet=v<=0?0:Math.min(W.chips,Math.max(MIN,v));$('bet').value=bet||'';$('bet').placeholder='下注';
+ $('deal').disabled=!bet;label('deal',bet?(bet==W.chips?'All in，發牌':'發牌'):'先下注');
+ for(const b of document.querySelectorAll('[data-add]'))b.disabled=bet>=W.chips;
+ $('b0').disabled=!bet;$('blast').disabled=!L.last||L.last>W.chips;$('bhalf').disabled=W.chips<MIN*2;
+ if(!G||G.end)keep()}
+// 畫出目前牌局；莊家的牌一張張翻完，才公布結果
+function draw(){clearTimeout(timer);const g=G,live=g&&!g.end;keep();
+ mood($('face'),live&&g.bet>=W.chips?'wow':'idle');$('delta').className='';
+ if(!g){put('ph','<span class="slot"></span>'.repeat(2),2);put('dh','<span class="slot"></span>'.repeat(2),2);$('pt').textContent=$('dt').textContent='';settle(false);return}
+ const np=Math.max(0,g.p.length-seen[0]),q=live?[g.q[0]]:g.q,nq=Math.max(0,q.length-seen[1]),first=seen[0]==0;
+ const pd=i=>(i-seen[0])*140,gap=first?140:420,base=np*140,qd=i=>base+(i-seen[1])*gap;
+ put('ph',g.p.map((c,i)=>face(c,i>=seen[0]?'new':'',pd(i))).join(''),g.p.length);
+ put('dh',q.map((c,i)=>face(c,i<seen[1]?'':i==1&&!first?'flip':'new',i<seen[1]?0:qd(i))).join('')+(live?`<span class="pc down${first?' new':''}" style="animation-delay:${base+140}ms" role="img" aria-label="暗牌"></span>`:''),q.length);
+ $('pt').textContent=total(g.p);$('dt').textContent='';seen=[g.p.length,q.length];
+ const ms=live||calm.matches?0:base+nq*gap+(np+nq?160:0);
+ if(ms){busy=true;say('');for(const b of['hit','stand','double'])$(b).disabled=true;timer=setTimeout(()=>settle(true),ms)}else settle(false)}
+function settle(show){const g=G,over=!g||!!g.end,broke=over&&W.chips<100;busy=false;
+ if(!g)say(broke?`籌碼不到 100，重新開始會回到 ${num(START)}`:'要下注多少？',1);
+ else if(!over)say(resumed?'上次這局還沒打完，打完就能重新下注':'輪到你',1);
+ else{say(g.end[2]+(broke?'，破產了':''));$('dt').textContent=total(g.q);mood($('face'),{win:'sad',lose:'happy',push:'push'}[g.end[0]]);
+  if(show&&g.end[1]){$('delta').textContent=(g.end[1]>0?'+':'')+num(g.end[1]);void $('delta').offsetWidth;$('delta').className='go'}}
+ $('chips').parentNode.classList.toggle('long',W.chips>=1e6);roll(W.chips);
+ $('deal').hidden=!over||broke;$('reset').hidden=!broke;$('bets').hidden=!over||broke;$('stake').hidden=over;$('stakeN').textContent=g?num(g.bet*g.m):'';if(over)setBet(bet);
+ for(const b of['hit','stand','double']){$(b).hidden=over;$(b).disabled=false}
+ $('double').disabled=!over&&(g.p.length!=2||W.chips<2*G.bet);
+ $('tally').textContent=L.n?`${num(L.n)} 局，勝 ${num(L.win)}、負 ${num(L.lose)}、和 ${num(L.push)}`:'';
+ if(over&&g)readyAt=Date.now()+300;
+ if(wasIn){wasIn=false;const b=[...document.querySelectorAll('.acts .btn')].find(b=>!b.hidden);if(document.activeElement.hidden||!document.activeElement.closest('.acts')||document.activeElement.disabled)b.focus({preventScroll:true})}}
+let wasIn=false,resumed=false;
+function step(f){if(busy)return;wasIn=!!document.activeElement.closest('.acts');resumed=false;f();if(G&&G.end)record(L,G);draw()}
+$('deal').onclick=()=>{setBet($('bet').value);if(Date.now()<readyAt||!bet||(G&&!G.end))return;step(()=>{seen=[0,0];L.last=bet;G=start(bet)})};
+for(const a of['hit','stand','double'])$(a).onclick=()=>{if(!G||G.end||(a=='double'&&(G.p.length!=2||W.chips<2*G.bet)))return;step(()=>act(G,a))};
+$('bet').onchange=()=>setBet($('bet').value);$('bet').onfocus=()=>$('bet').select();
+$('bet').onkeydown=e=>{if(e.key=='Enter')$('bet').blur()};
+for(const b of document.querySelectorAll('[data-add]'))b.onclick=()=>setBet(bet+ +b.dataset.add);
+$('b0').onclick=()=>setBet(0);$('blast').onclick=()=>setBet(L.last);$('bhalf').onclick=()=>setBet(W.chips/2);$('ball').onclick=()=>setBet(W.chips);
+const restart=()=>{L=blank();W.chips=START;bet=MIN;G=null;seen=[0,0];draw()};
+$('reset').onclick=()=>{if(Date.now()>readyAt)restart()};
+$('rules').onclick=()=>$('book').showModal();$('shut').onclick=()=>$('book').close();
+$('book').onclick=e=>{if(e.target==$('book'))$('book').close()};
+let sure=0;const unsure=()=>{clearTimeout(sure);sure=0;label('wipe','重設籌碼和戰績')};
+$('wipe').onclick=()=>{if(sure){unsure();restart();$('book').close()}else{label('wipe','確定重設？再按一次');sure=setTimeout(unsure,4000)}};
+
+/* ===== 碰到就有反應 ===== */
+const at=(b,e)=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;b.style.setProperty('--x',x+'px');b.style.setProperty('--y',y+'px');b.style.setProperty('--d',2.1*Math.hypot(r.width,r.height)+'px');return[x/r.width-.5,y/r.height-.5]};
+const target=e=>e.target.closest?.('.btn,.game');
+const off=b=>{b.classList.remove('lit','down');for(const k of['--rx','--ry','--s'])b.style.removeProperty(k)};
+document.addEventListener('pointerover',e=>{const b=target(e);if(b&&e.pointerType=='mouse'&&!b.contains(e.relatedTarget)&&!b.disabled){at(b,e);b.classList.add('lit')}});
+document.addEventListener('pointerout',e=>{const b=target(e);if(b&&!b.contains(e.relatedTarget)){if(e.pointerType=='mouse'){at(b,e);off(b)}else setTimeout(()=>off(b),260)}});
+document.addEventListener('pointerdown',e=>{const b=target(e);if(b&&!b.disabled){at(b,e);b.classList.add('lit','down');if(e.pointerType!='mouse')try{navigator.vibrate?.(8)}catch(x){}}look(e)});
+document.addEventListener('pointerup',e=>{const b=target(e);if(b)b.classList.remove('down')});
+document.addEventListener('pointermove',e=>{look(e);const b=target(e);if(b&&b.matches('.game')&&!calm.matches){const[x,y]=at(b,e);b.style.setProperty('--ry',x*16+'deg');b.style.setProperty('--rx',-y*12+'deg');b.style.setProperty('--s',1.03)}});
+// 貓的眼睛看向手指或游標
+function look(e){for(const s of document.querySelectorAll('.cat')){if(s.dataset.mood=='sleep'){s.querySelector('.face').style.transform='';continue}const r=s.getBoundingClientRect();if(!r.width)continue;const x=e.clientX-r.left-r.width*.32,y=e.clientY-r.top-r.height*.55,d=Math.hypot(x,y)||1,k=Math.min(1,d/160);s.querySelector('.face').style.transform=`translate(${(x/d*10*k).toFixed(1)}px,${(y/d*7*k).toFixed(1)}px)`}}
+
+/* ===== 換頁 ===== */
+/* ===== 每日小魚乾：台灣時間每天 0:00 之後，咪咪會睡著，叫醒牠就能領 ===== */
+let now=null;
+const GIFT=5000,mimi=$('mimi'),today=()=>new Date(Date.now()+288e5).toISOString().slice(0,10); // UTC+8 的日期
+const due=()=>!W.day||today()>W.day;
+const mini=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(.8)"><path d="M3 14C10 3 25 2 35 13L47 4Q43 14 47 24L35 15C25 26 10 25 3 14Z" fill="#000"/><circle class="f" cx="11.5" cy="12" r="2.4"/></g>`;
+const DREAM=(()=>{const cx=192,cy=-14,n=10,p=[...Array(n)].map((_,i)=>{const a=i/n*2*Math.PI;return[(cx+72*Math.cos(a)).toFixed(1),(cy+44*Math.sin(a)).toFixed(1)]});
+ return`<g class="dream"><path class="cloud" d="M${p[0]}${[...p.slice(1),p[0]].map(q=>`A25 23 0 0 1 ${q}`).join('')}Z"/><circle class="cloud" cx="143" cy="50" r="6"/><circle class="cloud" cx="133" cy="62" r="3"/><g class="little">${mini(158,6,-112)+mini(203,8,-68)+mini(181,9,-90)}<path class="basket" d="M153 -8H231L221 24Q220 27 216 27H168Q164 27 163 24Z"/><path d="M157 4H227M161 16H223M176 -8L180 27M192 -8V27M208 -8L204 27"/></g></g>`})();
+const BURST='<g class="burst" style="transform-origin:192px -14px">'+[...Array(12)].map((_,i)=>`<path d="M192 -72V-90" transform="rotate(${i*30} 192 -14)"/>`).join('')+'</g>';
+function nap(){if(now!='home'||waking)return;const on=due(),was=mimi.classList.contains('asleep');
+ $('line').textContent=on?'咪咪睡著了，戳牠一下。':'挑一張牌，跟咪咪玩一局。';mimi.setAttribute('aria-label',on?`咪咪睡著了，叫醒牠可以拿到 ${num(GIFT)} 小魚乾`:'咪咪');
+ if(on==was)return;mimi.classList.toggle('asleep',on);mimi.querySelector('.dream')?.remove();mood(mimi,on?'sleep':'idle');
+ if(on)mimi.firstElementChild.insertAdjacentHTML('beforeend',DREAM)}
+async function wake(){if(waking)return;const fresh=load('wallet',W);if(Number.isFinite(fresh.chips))W=fresh; // 另一個分頁可能已經領過
+ if(!due()){purse(W.chips);nap();return}
+ waking=true;const before=W.chips;W.chips+=GIFT;W.day=today();keep(); // 先入帳，動畫中途離開也不會少
+ const svg=mimi.firstElementChild,from=svg.querySelector('.cloud').getBoundingClientRect(),pause=t=>new Promise(k=>setTimeout(k,t));
+ mood(mimi,'wow');$('line').textContent=`拿到 ${num(GIFT)} 小魚乾！`;mimi.setAttribute('aria-label','咪咪');
+ if(calm.matches){svg.querySelector('.dream').remove();purse(W.chips)}
+ else{navigator.vibrate?.(15);mimi.classList.add('pop','jump');svg.insertAdjacentHTML('beforeend',BURST);
+  const N=10,x0=from.left+from.width/2,y0=from.top+from.height/2;
+  await Promise.all([...Array(N)].map(async(_,i)=>{const d=document.createElement('div'),a=i/N*2*Math.PI+.3,k=.7+Math.random()*.5,x1=x0+Math.cos(a)*from.width*.6*k,y1=y0+Math.sin(a)*from.height*.75*k,spin=Math.random()*240-120;
+   d.className='flyer';d.innerHTML=FISH;document.body.append(d);const to=$('purse').querySelector('.fish')?.getBoundingClientRect()??from,at=(x,y,g,s)=>`translate(${x-24}px,${y-14}px) rotate(${g}deg) scale(${s})`;
+   try{await d.animate([{transform:at(x0,y0,0,.3)},{transform:at(x1,y1,spin,1),offset:.3,easing:'ease-out'},{transform:at(x1,y1+10,spin+20,1),offset:.5,easing:'cubic-bezier(.6,0,.9,.6)'},{transform:at(to.left+to.width/2,to.top+to.height/2,0,.8)}],{duration:1100+i*110,easing:'cubic-bezier(.1,.8,.3,1)',fill:'both'}).finished}catch(e){}
+   d.remove();got++;purse(before+GIFT*got/N);$('purse').querySelector('.fish')?.animate([{transform:'scale(1.35)'},{transform:'none'}],160)}));
+  svg.querySelector('.dream')?.remove();svg.querySelector('.burst')?.remove();mimi.classList.remove('pop','jump')}
+ got=0;purse(W.chips);mimi.classList.remove('asleep');await pause(500);mood(mimi,'idle');await pause(1200);waking=false;nap()}
+let got=0;
+const purse=n=>{const b=$('purse').querySelector('b');if(b)b.textContent=num(Math.round(n))};
+mimi.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();mimi.click()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)nap()});
+(function midnight(){setTimeout(()=>{nap();midnight()},864e5-(Date.now()+288e5)%864e5+300)})();
+addEventListener('storage',e=>{if(e.key=='wallet'){const w=load('wallet',null);if(w&&Number.isFinite(w.chips)&&!waking){W=w;purse(W.chips);nap()}}});
+
+function home(){$('purse').innerHTML=`${FISH}<b>${num(W.chips)}</b>`;
+ $('games').innerHTML=GAMES.map(g=>`<li>${g.soon?'<button class="game soon">':`<a class="game" href="#${g.id}">`}${g.big?`<span class="big" aria-hidden="true">${g.big}</span>`:''}${g.art}<span class="name"><b>${g.name}</b><small>${g.line}</small></span>${g.soon?'</button>':'</a>'}</li>`).join('')}
+// 還沒開放的轉盤，碰一下會轉
+let turn=0;$('games').onclick=e=>{const w=e.target.closest('.soon')?.querySelector('.spin');if(w)w.style.transform=`rotate(${turn+=720+Math.random()*360}deg)`};
+const OPEN=GAMES.filter(g=>!g.soon);
+function route(e){const h=location.hash.slice(1),v=OPEN.find(g=>h==g.id||h.startsWith(g.id+'-'))?.id||'home';
+ if(v==now)return;now=v;$('v-home').hidden=v!='home';for(const g of OPEN)$('v-'+g.id).hidden=v!=g.id;
+ if(v=='home'){home();nap()}
+ // 進到 21 點：上一局已結束就清桌，直接從下注開始
+ if(v=='blackjack'&&!busy){if(G&&G.end){G=null;seen=[0,0]}shown=W.chips;draw()}
+ if(e){scrollTo(0,0);$('v-'+v).querySelector('h1').focus({preventScroll:true})}}
+addEventListener('hashchange',route);
+resumed=!!(G&&!G.end);if(G)seen=[99,99];shown=W.chips;
+$('fish').innerHTML=FISH;draw();route();
+}
+</script>
+</body>
+</html>
