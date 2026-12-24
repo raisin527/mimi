@@ -237,7 +237,13 @@ dialog div{display:flex;gap:10px;flex-wrap:wrap}
 <style>
 #v-stats{max-width:760px;margin:auto;padding:12px 16px 56px}
 #v-stats .top{display:flex;align-items:flex-end;justify-content:space-between;margin:18px 0 0}
-#v-stats h1{font-size:clamp(36px,8vw,60px);padding-bottom:14px}
+#v-stats h1{font-size:clamp(36px,8vw,60px);padding-bottom:14px;overflow-wrap:anywhere}#v-stats h1.long{font-size:clamp(25px,6vw,44px)}
+.modes{display:flex;gap:8px;margin-top:18px}.modes .btn{flex:1;min-height:48px}.modes .on{background:#fff;border-color:#fff}.modes .on::before{display:none}
+#ver{font-size:13px;text-align:center;margin-top:12px}
+#total{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0;padding:22px 0;border-bottom:1px solid #333}
+#total dt{color:var(--dim);font-size:15px}#total dd{margin:0;display:flex;align-items:center;font:600 44px/1.1 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
+#total p{color:var(--dim);font-size:14px;width:100%;margin:0}
+.sheet .name2{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.name2 span{font:600 26px/1 var(--num)}.name2 small{font:400 15px/1 "Noto Sans TC",system-ui,sans-serif;color:var(--dim);margin-left:5px}
 #v-stats .cat{width:min(42vw,210px)}
 #v-stats .edge{margin-left:calc(50% - 50vw)}
 .sheet{padding:26px 0 30px}.sheet+.sheet{border-top:1px solid #333}
@@ -260,10 +266,13 @@ h1:focus{outline:none}
 .sheet .btn{margin-top:16px}
 </style>
 <main id="v-stats" hidden>
-<div class="bar"><a class="btn" href="#home"><span>首頁</span></a></div>
-<div class="top"><h1 tabindex="-1">戰績</h1><span class="cat" id="judge" data-mood="idle" role="img" aria-label="咪咪"></span></div>
+<div class="bar"><a class="btn" href="#home"><span>首頁</span></a><span class="dim">戰績</span></div>
+<div class="top"><h1 tabindex="-1" id="owner">戰績</h1><span class="cat" id="judge" data-mood="idle" role="img" aria-label="咪咪"></span></div>
 <div class="edge"></div>
+<div class="modes" id="modes" role="group" aria-label="統計範圍"><button class="btn"><span>單局數據</span></button><button class="btn"><span>帳號數據</span></button></div>
+<dl id="total"></dl>
 <div id="sheets"></div>
+<p class="dim" id="ver"></p>
 </main>
 
 <script>
@@ -372,18 +381,18 @@ function settle(show){const g=G,over=!g||!!g.end,broke=over&&W.chips<100;busy=fa
  $('deal').hidden=!over||broke;$('reset').hidden=!broke;$('bets').hidden=!over||broke;$('stake').hidden=over;$('stakeN').textContent=g?num(g.bet*g.m):'';if(over)setBet(bet);
  for(const b of['hit','stand','double']){$(b).hidden=over;$(b).disabled=false}
  $('double').disabled=!over&&(g.p.length!=2||W.chips<2*G.bet);
- $('tally').textContent=L.n?`${num(L.n)} 局，勝 ${num(L.win)}、敗 ${num(L.lose)}、和 ${num(L.push)}`:'';
+ $('tally').textContent=L.n?`${num(L.n)} 場，勝 ${num(L.win)}、敗 ${num(L.lose)}、和 ${num(L.push)}`:'';
  if(over&&g)readyAt=Date.now()+300;
  if(wasIn){wasIn=false;const b=[...document.querySelectorAll('.acts .btn')].find(b=>!b.hidden);if(document.activeElement.hidden||!document.activeElement.closest('.acts')||document.activeElement.disabled)b.focus({preventScroll:true})}}
 let wasIn=false,resumed=false;
-function step(f){if(busy)return;wasIn=!!document.activeElement.closest('.acts');resumed=false;f();if(G&&G.end){record(L,G);soon()}draw()}
+function step(f){if(busy)return;wasIn=!!document.activeElement.closest('.acts');resumed=false;f();if(G&&G.end){newRun();record(L,G);runTop('',G.end[1],L.run);bust();soon()}draw()}
 $('deal').onclick=()=>{setBet($('bet').value);if(Date.now()<readyAt||!bet||(G&&!G.end))return;step(()=>{seen=[0,0];L.last=bet;G=start(bet)})};
 for(const a of['hit','stand','double'])$(a).onclick=()=>{if(!G||G.end||(a=='double'&&(G.p.length!=2||W.chips<2*G.bet)))return;step(()=>act(G,a))};
 $('bet').onchange=()=>setBet($('bet').value);$('bet').onfocus=()=>$('bet').select();
 $('bet').onkeydown=e=>{if(e.key=='Enter')$('bet').blur()};
 for(const b of document.querySelectorAll('[data-add]'))b.onclick=()=>setBet(bet+ +b.dataset.add);
 $('b0').onclick=()=>setBet(0);$('blast').onclick=()=>setBet(L.last);$('bhalf').onclick=()=>setBet(W.chips/2);$('ball').onclick=()=>setBet(W.chips);
-const restart=all=>{if(all){L=blank();Q=rblank()}W.chips=START;bet=MIN;G=null;seen=[0,0];draw();soon()};
+const restart=all=>{if(all){L=blank();Q=rblank();W.broke=W.done=0;W.b={};W.c={}}W.chips=START;bet=MIN;G=null;seen=[0,0];draw();soon()};
 $('reset').onclick=()=>{if(Date.now()>readyAt)restart(false)};
 $('rules').onclick=()=>$('book').showModal();$('shut').onclick=()=>$('book').close();
 $('book').onclick=e=>{if(e.target==$('book'))$('book').close()};
@@ -400,6 +409,11 @@ const rblank=()=>({n:0,win:0,lose:0,net:0,bet:0,jack:0,streak:0,top:0,x:0,run:0}
 let Q=rblank(),rb=MIN,rk=0,pos=0,spinning=false,rtimer=0,rroll=0,rshown=0;
 const avail=()=>Math.max(0,W.chips-(G&&!G.end?G.bet*G.m:0)); // 21 點沒打完的那局押著的不能再拿來下注
 const pick=n=>{const m=Math.floor(2**32/n)*n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+// 「一局」＝從有籌碼玩到破產。破產後先留著給人看，下一場開始時才翻到新的一局
+const over=()=>(W.broke||0)>(W.done||0);
+const newRun=()=>{if(over()){W.b={};for(const k of BASE)W.b[k]=got_(k);W.c={};W.done=W.broke}};
+const runTop=(p,gain,run,x)=>{const c=W.c??={},up=(k,v)=>{c[p+k]=Math.max(c[p+k]||0,v)};up('top',gain);up('streak',run);if(x)up('x',x)};
+const bust=()=>{if(W.chips<MIN)W.broke=(W.broke||0)+1}; // 每局結算後檢查，低於 100 算破產一次
 const back=(b,m)=>Math.floor(Math.round(b*m*10)/10); // 拿回多少，小數捨去
 // 倍率帶：同一組格子重複好幾份，pos 是指針現在對到第幾格（可以有小數）
 let stepW=0,pad=0,go=null,kick=0,lastCell=0,belt=0,prev=0;
@@ -434,8 +448,9 @@ $('risks').onclick=e=>{const b=e.target.closest('.btn');if(!b||spinning)return;r
 function spin(){if(spinning)return;rset($('rbet').value);if(!rb)return;
  const c=RISK[rk].cells,n=c.length,i=pick(n),m=c[i],gain=back(rb,m)-rb,slow=calm.matches?0:4400,disc=$('disc');
  // 先入帳再播動畫，轉到一半關掉也不會賴帳
- W.chips+=gain;Q.n++;Q.net+=gain;Q.bet+=rb;Q.last=rb;Q.top=Math.max(Q.top,gain);Q.x=Math.max(Q.x,m);if(m==25)Q.jack++;
+ newRun();W.chips+=gain;bust();Q.n++;Q.net+=gain;Q.bet+=rb;Q.last=rb;Q.top=Math.max(Q.top,gain);Q.x=Math.max(Q.x,m);if(m==25)Q.jack++;
  if(m){Q.win++;Q.streak=Math.max(Q.streak,++Q.run)}else{Q.lose++;Q.run=0}
+ runTop('r_',gain,Q.run,m);
  spinning=true;landed=null;const typed=rb;rset(rb);rb=typed;$('rbet').value=rb;keep();soon();
  rsay('');disc.classList.remove('done');disc.querySelector('.hit')?.classList.remove('hit');mood($('rcat'),'wow');$('rcat').classList.add('dizzy');$('rdelta').className='';
  // 至少跑 60 格，最後停在抽中的那一格（格內位置隨機）
@@ -509,11 +524,12 @@ addEventListener('storage',e=>{if(e.key=='acct')return location.reload();
 
 /* ===== 帳號：Firebase 管密碼，Firestore 存籌碼和戰績 ===== */
 const SDK='https://www.gstatic.com/firebasejs/13.5.1/',CONFIG={apiKey:'AIzaSyCIS_xhnREQ9ZzBqCYTOVj2-k5rwlVEauA',authDomain:'mimi-ra1s1n.firebaseapp.com',projectId:'mimi-ra1s1n',storageBucket:'mimi-ra1s1n.firebasestorage.app',messagingSenderId:'564510063269',appId:'1:564510063269:web:ece70d1172d48a7cd46b4c'};
-const KEYS=['n','win','lose','push','cw','cl','five','nat','net','bet','tn','r_n','r_win','r_lose','r_net','r_bet','r_jack'],TOPS=['streak','top','r_streak','r_top','r_x'];
-const cell=k=>k.startsWith('r_')?[Q,k.slice(2)]:[L,k],got_=k=>{const[o,f]=cell(k);return o[f]||0},put_=(k,v)=>{const[o,f]=cell(k);o[f]=v};
+const BASE=['n','win','lose','push','five','nat','net','bet','tn','r_n','r_win','r_lose','r_net','r_bet','r_jack'];
+const KEYS=['n','win','lose','push','cw','cl','five','nat','net','bet','tn','r_n','r_win','r_lose','r_net','r_bet','r_jack','a_broke','a_done',...BASE.map(k=>'b_'+k)],TOPS=['streak','top','r_streak','r_top','r_x','c_streak','c_top','c_r_streak','c_r_top','c_r_x'];
+const cell=k=>k.startsWith('b_')?[W.b??={},k.slice(2)]:k.startsWith('c_')?[W.c??={},k.slice(2)]:k.startsWith('r_')?[Q,k.slice(2)]:k.startsWith('a_')?[W,k.slice(2)]:[L,k],got_=k=>{const[o,f]=cell(k);return o[f]||0},put_=(k,v)=>{const[o,f]=cell(k);o[f]=v};
 const snap=()=>({chips:W.chips,s:KEYS.map(got_),m:TOPS.map(got_)});
 const diff=(a,b)=>({chips:a.chips-b.chips,s:KEYS.map((_,i)=>(a.s[i]||0)-(b.s[i]||0))}),moved=d=>!!(d.chips||d.s.some(Boolean));
-const add=(s,d)=>s.map((x,i)=>KEYS[i].endsWith('net')?x+d[i]:Math.max(0,x+d[i]));
+const add=(s,d)=>s.map((x,i)=>/net$/.test(KEYS[i])?x+d[i]:Math.max(0,x+d[i]));
 const best=(cloud,mine,was)=>TOPS.map((_,i)=>{const a=mine?.[i]||0;return a<(was?.[i]||0)?a:Math.max(cloud[i],a)}); // 比上次對帳還小＝玩家重設過
 const statObj=(s,m)=>Object.fromEntries([...KEYS.map((k,i)=>[k,s[i]]),...TOPS.map((k,i)=>[k,m[i]])]);
 let A,F,au,db,cloud=null,later=0,signing=false,chain=Promise.resolve();
@@ -587,14 +603,20 @@ let turn=0;$('games').onpointerover=e=>{if(e.target.closest('.soon')?.contains(e
 /* ===== 戰績：每個遊戲一張。新遊戲把自己的統計物件加進 BOOKS 就會出現 ===== */
 const BOOKS={blackjack:()=>L,roulette:()=>({...Q,push:0,tn:Q.n})},EXTRA={roulette:s=>[['最高倍率',s.x?s.x+' 倍':'—'],['中 25 倍',num(s.jack)]],blackjack:s=>[['五張免戰',num(s.five)],['天然 21 點局',num(s.nat)]]};
 const plus=v=>(v>0?'+':v<0?'−':'')+num(Math.abs(v));
-function sheets(){let sum=0;
- $('sheets').innerHTML=GAMES.map(g=>{const s=BOOKS[g.id]?.();
-  if(!s||!s.n)return`<section class="sheet"><h2>${g.name}</h2><p class="dim">${g.soon?'即將推出':'還沒玩過，打完第一局就會開始統計。'}</p>${g.soon?'':`<a class="btn" href="#${g.id}"><span>去玩一局</span></a>`}</section>`;
+const VER='2026/12/24 16:05';$('ver').textContent='版本 '+VER;
+let mode=load('statmode','all');
+$('modes').onclick=e=>{const b=e.target.closest('.btn');if(!b)return;mode=b==$('modes').firstElementChild?'run':'all';save('statmode',mode);sheets()};
+// 這一局的數字＝累計－這一局開始時的累計
+const runOf=(s,p)=>{const o={...s},b=W.b||{},c=W.c||{};for(const k in s)if(BASE.includes(p+k))o[k]=k=='net'?s[k]-(b[p+k]||0):Math.max(0,s[k]-(b[p+k]||0));o.top=c[p+'top']||0;o.streak=c[p+'streak']||0;o.x=c[p+'x']||0;if(p)o.tn=o.n;return o};
+function sheets(){let sum=0;const one=mode=='run';[...$('modes').children].forEach((b,i)=>{const on=one==!i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const who=acct?acct.name:'訪客';$('owner').textContent=who;$('owner').className=[...who].reduce((a,c)=>a+(c>'\xff'?2:1),0)>10?'long':'';
+ $('total').innerHTML=`<div><dt>破產次數</dt><dd>${num(W.broke||0)}</dd></div><div><dt>餘額</dt><dd>${FISH}${num(W.chips)}</dd></div>${one?`<p>${over()?'這一局已經破產，下一場開始會重新統計。':'從有籌碼玩到破產算一局。'}</p>`:''}${acct?'':'<p>登入之後，戰績會跟著帳號走。</p>'}`;
+ $('sheets').innerHTML=GAMES.map(g=>{const all=BOOKS[g.id]?.(),s=one&&all?runOf(all,g.id=='roulette'?'r_':''):all;
+  if(!s||!s.n)return`<section class="sheet"><h2>${g.name}</h2><p class="dim">${g.soon?'即將推出':one?'這一局還沒玩過。':'還沒玩過，打完第一場就會開始統計。'}</p>${g.soon?'':`<a class="btn" href="#${g.id}"><span>去玩一場</span></a>`}</section>`;
   sum+=s.net;const wl=s.win+s.lose,seg=(c,v)=>v?`<i class="${c}" style="flex-grow:${v}"></i>`:'',k=(c,t,v)=>`<div><dt><i class="${c}"></i>${t}</dt><dd>${num(v)}</dd></div>`,old=s.n-s.tn;
-  const more=[['場數',num(s.n)],['勝率',wl?(s.win/wl*100).toFixed(1)+'%':'—'],['最長連勝',num(s.streak)],['單局最多贏',num(s.top)],['總下注',num(s.bet)],...(EXTRA[g.id]?.(s)||[])];
-  return`<section class="sheet"><h2>${g.name}</h2><p class="dim">總獲利</p><div class="net${Math.abs(s.net)>=1e6?' long':''}">${FISH}${plus(s.net)}</div>
+  const more=[['勝率',wl?(s.win/wl*100).toFixed(1)+'%':'—'],['最長連勝',num(s.streak)],['單場最多贏',num(s.top)],['總下注',num(s.bet)],...(EXTRA[g.id]?.(s)||[])];
+  return`<section class="sheet"><div class="name2"><h2>${g.name}</h2><span>${num(s.n)}<small>場</small></span></div><p class="dim">總獲利</p><div class="net${Math.abs(s.net)>=1e6?' long':''}">${FISH}${plus(s.net)}</div>
 <div class="wld" aria-hidden="true">${seg('w',s.win)+seg('p',s.push)+seg('l',s.lose)}</div><dl class="key">${k('w','勝場',s.win)+k('p','和局',s.push)+k('l','敗場',s.lose)}</dl>
-<dl class="more">${more.map(([a,b])=>`<div><dt>${a}</dt><dd${b.length>9?' class="big huge"':b.length>7?' class="big"':''}>${b}</dd></div>`).join('')}</dl><p class="dim" style="margin-top:20px;font-size:14px">勝率＝勝場÷（勝場＋敗場），和局不算。${old>0?`獲利、下注、連勝和單局最多贏是新加的統計，不含先前的 ${num(old)} 局。`:''}</p></section>`}).join('');
+<dl class="more">${more.map(([a,b])=>`<div><dt>${a}</dt><dd${b.length>9?' class="big huge"':b.length>7?' class="big"':''}>${b}</dd></div>`).join('')}</dl><p class="dim" style="margin-top:20px;font-size:14px">勝率＝勝場÷（勝場＋敗場），和局不算。${old>0?`獲利、下注、連勝和單場最多贏是新加的統計，不含先前的 ${num(old)} 場。`:''}</p></section>`}).join('');
  mood($('judge'),sum>0?'sad':sum<0?'happy':'idle')} // 你賺牠就哭，你虧牠就笑
 const OPEN=GAMES.filter(g=>!g.soon);
 function route(e){const h=location.hash.slice(1),v=OPEN.find(g=>h==g.id||h.startsWith(g.id+'-'))?.id||(h=='stats'?h:'home');
