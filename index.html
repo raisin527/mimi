@@ -419,7 +419,7 @@ const back=(b,m)=>Math.floor(Math.round(b*m*10)/10); // 拿回多少，小數捨
 let stepW=0,pad=0,go=null,kick=0,lastCell=0,belt=0,prev=0;
 function wheel(){const c=RISK[rk].cells,n=c.length,top=Math.max(...c),k=Math.ceil(20/n);pad=k*n;
  $('disc').innerHTML=Array(2*k+1).fill(c).flat().map(m=>`<div class="${m?'w':''}">${m==top?FISH:''}${m}</div>`).join('');$('disc').classList.remove('done');measure()}
-function measure(){const d=$('disc').children;stepW=d.length?d[1].offsetLeft-d[0].offsetLeft:0;place()}
+function measure(){const d=$('disc').children;const l=d.length-1;stepW=l>0?(d[l].getBoundingClientRect().left-d[0].getBoundingClientRect().left)/l:0;place()}
 function place(){const n=RISK[rk].cells.length,p=((pos%n)+n)%n;$('disc').style.transform=`translate3d(${(-(pad+p+.5)*stepW+3).toFixed(2)}px,0,0)`}
 // 每一幀移動：轉動時先快後慢，平常慢慢飄，停下結果後不動
 function run(t){const dt=Math.min(.05,(t-prev)/1000);prev=t;
@@ -453,8 +453,8 @@ function spin(){if(spinning)return;rset($('rbet').value);if(!rb)return;
  runTop('r_',gain,Q.run,m);
  spinning=true;landed=null;const typed=rb;rset(rb);rb=typed;$('rbet').value=rb;keep();soon();
  rsay('');disc.classList.remove('done');disc.querySelector('.hit')?.classList.remove('hit');mood($('rcat'),'wow');$('rcat').classList.add('dizzy');$('rdelta').className='';
- // 至少跑 60 格，最後停在抽中的那一格（格內位置隨機）
- const end=i+(Math.random()-.5)*.76,laps=Math.ceil(60/n)*n;let dist=((end-pos)%n+n)%n+laps;
+ // 至少跑 60 格，最後停在抽中那一格的正中間
+ const end=i,laps=Math.ceil(60/n)*n;let dist=((end-pos)%n+n)%n+laps;
  if(slow){go={from:pos,dist,t0:performance.now(),ms:slow};roam()}
  const stop=pos+dist;
  rtimer=setTimeout(()=>{spinning=false;go=null;pos=stop;place();landed=m;disc.children[pad+((Math.round(stop)%n)+n)%n].classList.add('hit');disc.classList.add('done');$('rcat').classList.remove('dizzy');mood($('rcat'),m?'sad':'happy');
@@ -603,7 +603,7 @@ let turn=0;$('games').onpointerover=e=>{if(e.target.closest('.soon')?.contains(e
 /* ===== 戰績：每個遊戲一張。新遊戲把自己的統計物件加進 BOOKS 就會出現 ===== */
 const BOOKS={blackjack:()=>L,roulette:()=>({...Q,push:0,tn:Q.n})},EXTRA={roulette:s=>[['最高倍率',s.x?s.x+' 倍':'—'],['中 25 倍',num(s.jack)]],blackjack:s=>[['五張免戰',num(s.five)],['天然 21 點局',num(s.nat)]]};
 const plus=v=>(v>0?'+':v<0?'−':'')+num(Math.abs(v));
-const VER='2026/12/24 16:05';$('ver').textContent='版本 '+VER;
+const VER='2026/12/24 16:50';$('ver').textContent='版本 '+VER;
 let mode=load('statmode','all');
 $('modes').onclick=e=>{const b=e.target.closest('.btn');if(!b)return;mode=b==$('modes').firstElementChild?'run':'all';save('statmode',mode);sheets()};
 // 這一局的數字＝累計－這一局開始時的累計
