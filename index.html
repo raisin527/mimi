@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>咪咪</title>
-<meta name="claude:search" content="咪咪，中文網頁小賭場：全黑白的極簡牌桌，莊家是一隻線條畫的麻糬貓，眼睛會跟著手指或游標看。首頁每張牌是一個遊戲，目前有 21 點和四種風險的轉盤，所有遊戲共用同一份籌碼，可以註冊帳號讓籌碼跟著走，有每個遊戲的戰績頁，每天台灣時間午夜後可以叫醒睡著的貓領 5000 小魚乾，發牌前自己決定下注多少，可沿用上局或 All in，拿到五張沒爆直接贏。Blackjack against a line-drawn cat dealer, black and white.">
+<meta name="claude:search" content="咪咪，中文網頁小賭場：全黑白的極簡牌桌，莊家是一隻線條畫的麻糬貓，眼睛會跟著手指或游標看。首頁每張牌是一個遊戲，目前有 21 點和四種風險的轉盤，所有遊戲共用同一份籌碼，可以註冊帳號讓籌碼跟著走，有每個遊戲的統計頁，有成就系統、魚罐頭和造型商店，每天台灣時間午夜後可以叫醒睡著的貓領 5000 小魚乾，發牌前自己決定下注多少，可沿用上局或 All in，拿到五張沒爆直接贏。Blackjack against a line-drawn cat dealer, black and white.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&family=Saira+Condensed:wght@400;600&display=swap">
 <style>
@@ -64,7 +64,7 @@ h1,h2,p{margin:0}h1,h2{font-weight:900;line-height:1.15}
 <style>
 #v-home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:36px 16px 48px}
 #v-home{position:relative}
-#torec{position:absolute;left:16px;top:14px;min-height:40px;padding:0 14px;font-size:15px}
+#menu{display:flex;gap:10px;width:100%;max-width:438px;margin:18px 0 0}#menu .btn{flex:1}
 #me{position:absolute;right:16px;top:14px;max-width:calc(50% - 62px);min-height:40px;padding:0 14px;font-size:15px}#me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
 #acct form{display:grid;gap:14px;margin-top:14px}
 #acct label{display:grid;gap:5px;font-size:15px}
@@ -78,9 +78,14 @@ h1,h2,p{margin:0}h1,h2{font-weight:900;line-height:1.15}
 #v-home>p{color:var(--dim)}
 #v-home .cat{width:min(74vw,350px);margin-top:14px;transition:margin-top .5s ease-in-out;outline-offset:10px}
 #v-home .cat.asleep{margin-top:min(23vw,106px)}
-#purse{display:flex;align-items:center;margin-top:14px;font:600 44px/1 var(--num);font-variant-numeric:tabular-nums}#purse b{font-weight:600}
+#purse{display:flex;align-items:center;margin-top:14px;font:600 44px/1 var(--num);font-variant-numeric:tabular-nums}#purse b{font-weight:600}.tins{display:inline-flex;align-items:center;color:#fff;text-decoration:none;font:600 26px/1 var(--num);margin-left:20px;min-height:44px}.tins i{font-style:normal}
+.can{height:1em;width:1.11em;margin-right:.28em;fill:none;stroke:#fff;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+#toast{position:fixed;z-index:20;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);width:min(400px,calc(100vw - 24px));transform:translate(-50%,-160%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s;display:flex;align-items:center;gap:14px;background:#fff;color:#000;border-radius:10px;padding:10px 16px;text-decoration:none}
+#toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#toast .lid{font-size:34px;line-height:0}#toast .can{stroke:#000;margin:0}#toast small{display:block;font-size:13px;line-height:1.2;color:#555}#toast b{font-weight:900;font-size:19px;line-height:1.25}#toast em{margin-left:auto;font:600 30px/1 var(--num)}
+.cat .wear .k{fill:#000}.cat.hatted .dream .in{transform:translate(86px,12px) scale(.8)}
 .edge{width:100vw;height:1px;background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent)}
-#games{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;width:100%;max-width:1080px;perspective:900px}
+#games{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;width:100%;max-width:1080px;perspective:900px}
 #games li{width:min(210px,calc(50% - 9px))}
 .game{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:5/7;border-radius:12px;padding:14px;text-decoration:none;color:#000;background:#fff;transition:transform .2s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1))}
 .game::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 150px at var(--x,50%) var(--y,50%),#0000 0,#0003 100%);opacity:0;transition:opacity .2s}
@@ -95,13 +100,13 @@ h1,h2,p{margin:0}h1,h2{font-weight:900;line-height:1.15}
 .soon::after{background:radial-gradient(circle 130px at var(--x,50%) var(--y,50%),#fff3,#0000)}
 </style>
 <main id="v-home">
-<a class="btn" id="torec" href="#stats"><span>戰績</span></a>
 <button class="btn" id="me" hidden><span>登入</span></button>
 <h1 tabindex="-1">咪咪</h1>
 <p id="line">挑一張牌，跟咪咪玩一局。</p>
 <div id="purse" aria-label="籌碼餘額"></div>
 <span class="cat" id="mimi" data-mood="idle" role="button" tabindex="0" aria-label="咪咪"></span>
 <div class="edge"></div>
+<nav id="menu" aria-label="更多"><a class="btn" href="#stats"><span>統計</span></a><a class="btn" href="#medals"><span>成就</span></a><a class="btn" href="#shop"><span>商店</span></a></nav>
 <ul id="games"></ul>
 <dialog id="acct" aria-labelledby="accth"><h2 id="accth">登入</h2>
 <form id="aform">
@@ -124,7 +129,7 @@ h1,h2,p{margin:0}h1,h2{font-weight:900;line-height:1.15}
 .bar h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .money{margin-left:auto;text-align:right;position:relative;font:600 40px/1 var(--num);font-variant-numeric:tabular-nums}
 .money small{display:block;font:400 13px/1.3 "Noto Sans TC",sans-serif;color:var(--dim)}
-.money.long{font-size:28px}
+.money.long{font-size:28px}.money.xlong{font-size:18px}@media(max-width:359px){.money.long{font-size:22px}.money.xlong{font-size:13px}}
 #delta{position:absolute;right:34px;top:-3px;font-size:20px;white-space:nowrap;opacity:0}
 #delta.go{animation:rise 1.5s ease-out}
 @keyframes rise{0%{opacity:0;transform:translateY(10px)}15%,65%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
@@ -193,7 +198,7 @@ dialog div{display:flex;gap:10px;flex-wrap:wrap}
 <li>前 2 張可以雙倍：下注變兩倍，只再拿 1 張；籌碼不夠兩倍就不能用。</li>
 <li>頭 2 張就 21 點，贏下注的 1.5 倍；莊家頭 2 張 21 點，你輸掉下注。</li>
 <li>拿到第 5 張還沒爆，直接贏；如果剛好 21 點，贏下注的 3 倍。</li></ul>
-<div><button class="btn" id="shut"><span>關閉</span></button><button class="btn" id="wipe"><span>重設籌碼和戰績</span></button></div></dialog>
+<div><button class="btn" id="shut"><span>關閉</span></button><button class="btn" id="wipe"><span>重設籌碼和統計</span></button></div></dialog>
 </main>
 
 <!-- ============ 轉盤 ============ -->
@@ -233,7 +238,7 @@ dialog div{display:flex;gap:10px;flex-wrap:wrap}
 <dialog id="rbook" aria-labelledby="rbookh"><h2 id="rbookh">規則</h2><p style="margin-top:12px">選風險、下注，然後轉。倍率停下來時，指針指到幾倍，就拿回下注的幾倍；指到 0 就是沒中。</p><dl id="rodds"></dl><div><button class="btn" id="rshut"><span>關閉</span></button></div></dialog>
 </main>
 
-<!-- ============ 戰績 ============ -->
+<!-- ============ 統計 ============ -->
 <style>
 #v-stats{max-width:760px;margin:auto;padding:12px 16px 56px}
 #v-stats .top{display:flex;align-items:flex-end;justify-content:space-between;margin:18px 0 0}
@@ -242,7 +247,7 @@ dialog div{display:flex;gap:10px;flex-wrap:wrap}
 #ver{font-size:13px;text-align:center;margin-top:12px}
 #total{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0;padding:22px 0;border-bottom:1px solid #333}
 #total dt{color:var(--dim);font-size:15px}#total dd{margin:0;display:flex;align-items:center;font:600 44px/1.1 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
-#total p{color:var(--dim);font-size:14px;width:100%;margin:0}
+#total .recs{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}#total .rec dd{font-size:32px}#total .rec dd.s{font-size:24px;line-height:35px}#total .rec dd.xs{font-size:16px;line-height:35px}@media(max-width:359px){#total dd{font-size:36px}#total .rec dd{font-size:28px}#total .rec dd.s{font-size:20px}}@media(min-width:700px){#total .recs{grid-template-columns:repeat(4,minmax(0,1fr))}}#total p{color:var(--dim);font-size:14px;width:100%;margin:0}
 .sheet .name2{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.name2 span{font:600 26px/1 var(--num)}.name2 small{font:400 15px/1 "Noto Sans TC",system-ui,sans-serif;color:var(--dim);margin-left:5px}
 #v-stats .cat{width:min(42vw,210px)}
 #v-stats .edge{margin-left:calc(50% - 50vw)}
@@ -259,21 +264,63 @@ dialog div{display:flex;gap:10px;flex-wrap:wrap}
 .key dt{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:15px}.key dt i{width:14px;height:14px;border-radius:3px;border:1px solid #fff}
 .sheet dl{margin:0}.sheet dd{margin:0;font:600 34px/1.15 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}.sheet dd.big{font-size:24px;line-height:39px}
 @media(min-width:700px){.sheet .more{grid-template-columns:repeat(4,minmax(0,1fr))}.sheet dd.big{font-size:30px}}
-@media(max-width:699px){.sheet dd.huge{font-size:17px}}
+@media(max-width:699px){.sheet dd.huge{font-size:17px}}@media(max-width:359px){.sheet dd{font-size:28px}.sheet dd.big{font-size:20px}.sheet dd.huge{font-size:14px}}
 h1:focus{outline:none}
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px;padding-top:22px;margin-top:20px!important;border-top:1px solid #333}
 .more dt{color:var(--dim);font-size:15px}
 .sheet .btn{margin-top:16px}
 </style>
 <main id="v-stats" hidden>
-<div class="bar"><a class="btn" href="#home"><span>首頁</span></a><span class="dim">戰績</span></div>
-<div class="top"><h1 tabindex="-1" id="owner">戰績</h1><span class="cat" id="judge" data-mood="idle" role="img" aria-label="咪咪"></span></div>
+<div class="bar"><a class="btn" href="#home"><span>首頁</span></a><span class="dim">統計</span></div>
+<div class="top"><h1 tabindex="-1" id="owner">統計</h1><span class="cat" id="judge" data-mood="idle" role="img" aria-label="咪咪"></span></div>
 <div class="edge"></div>
 <div class="modes" id="modes" role="group" aria-label="統計範圍"><button class="btn"><span>單局數據</span></button><button class="btn"><span>帳號數據</span></button></div>
 <dl id="total"></dl>
 <div id="sheets"></div>
 <p class="dim" id="ver"></p>
 </main>
+
+<!-- ============ 成就 ============ -->
+<style>
+.page{max-width:760px;margin:auto;padding:12px 16px 56px}
+.page .bar .tins{margin-left:auto;font-size:34px}
+.page>h1{font-size:clamp(36px,8vw,60px);margin-top:18px}
+#v-medals h2{font-size:20px;margin:30px 0 6px}
+.medal{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #2a2a2a}
+.seal{width:58px;height:58px;border-radius:50%;border:1px dashed #555;display:grid;place-content:center;color:#666;font:600 24px/1 var(--num);position:relative}
+.got .seal{background:#fff;color:#000;border:2px solid #fff;box-shadow:inset 0 0 0 3px #000}
+.seal.s{font-size:18px}.seal.xs{font-size:14px}
+.medal b{font-weight:900;font-size:18px;line-height:1.3}.medal p{color:var(--dim);font-size:14px;line-height:1.45}
+.medal:not(.got) b{color:#b5b5b5}
+.track{height:4px;background:#2a2a2a;border-radius:2px;margin-top:7px;overflow:hidden}.track i{display:block;height:100%;background:#fff}
+.prize{display:flex;align-items:center;font:600 22px/1 var(--num);white-space:nowrap}.prize .can{font-size:20px;margin-right:6px}.prize.end{font:400 14px/1 "Noto Sans TC",system-ui,sans-serif;color:var(--dim)}
+</style>
+<main id="v-medals" class="page" hidden>
+<div class="bar"><a class="btn" href="#home"><span>首頁</span></a><a class="btn" href="#shop"><span>商店</span></a><span class="tins"><span class="canico"></span><i class="cans"></i></span></div>
+<h1 tabindex="-1">成就</h1>
+<p class="dim" id="mcount"></p>
+<div id="medals"></div>
+</main>
+
+<!-- ============ 造型商店 ============ -->
+<style>
+#mirror{width:min(74vw,330px);margin:44px auto 0}
+#v-shop .edge{margin-left:calc(50% - 50vw)}
+#wares{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+#wares li{border:1px solid #555;border-radius:10px;padding:18px 16px 16px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 16px;align-items:center}
+#wares .cat{grid-row:span 2;width:110px;margin-top:8px}#wares .cat svg{stroke-width:6}
+#wares b{font-weight:900;font-size:20px}#wares p{font-size:14px;color:var(--dim)}
+#wares .btn{grid-column:1/-1;margin-top:12px;border-color:#777}
+</style>
+<main id="v-shop" class="page" hidden>
+<div class="bar"><a class="btn" href="#home"><span>首頁</span></a><a class="btn" href="#medals"><span>成就</span></a><span class="tins"><span class="canico"></span><i class="cans"></i></span></div>
+<h1 tabindex="-1">造型商店</h1>
+<p class="dim">解成就拿魚罐頭，回來幫咪咪換造型。</p>
+<span class="cat" id="mirror" data-mood="idle" role="img" aria-label="咪咪"></span>
+<div class="edge"></div>
+<ul id="wares"></ul>
+</main>
+<a id="toast" href="#medals" role="status"></a>
 
 <script>
 {
@@ -291,6 +338,47 @@ let acct=load('acct',null),ns=acct?`u:${acct.uid}:`:'';
 let W=load(ns+'wallet',null);
 if(acct&&!W)W={chips:0};
 if(!W||!Number.isFinite(W.chips)){const c=load('bjlive',null)?.L?.chips;W={chips:Number.isFinite(c)?c:START}} // 接手舊版存在 21 點裡的籌碼
+
+/* ===== 成就：照「咪咪成就討論表」。數字都在這裡，改這裡就能調整 =====
+   count：累積次數。first 次升 I 級給 can 罐，之後每 step 次再升一級給 more 罐
+   digit：從 10 萬開始，每多一位數升一級
+   tier ：越來越難的等級。at＝門檻、can＝每級罐頭、hide＝第幾級開始隱藏 */
+const H=k=>W.h?.[k]||0,K=k=>W.k?.[k]||0;
+const ACH=[
+ {id:'phoenix',cat:'帳號',name:'九命怪貓',type:'count',v:()=>W.broke||0,first:25,step:25,can:1,more:1,text:'破產',unit:'次'},
+ {id:'rich',cat:'帳號',name:'小魚乾富翁',type:'digit',v:()=>K('chips'),can:10,more:10,text:'籌碼達到'},
+ {id:'bigbet',cat:'帳號',name:'大手筆',type:'digit',v:()=>K('bet'),can:10,more:10,text:'單次下注達到'},
+ {id:'allwin',cat:'帳號',name:'孤注一擲',type:'count',v:()=>H('aw'),first:1,step:25,can:5,more:2,text:'All in 成功',unit:'次'},
+ {id:'alllose',cat:'帳號',name:'一條魚都不剩',type:'count',v:()=>H('al'),first:1,step:25,can:5,more:1,text:'All in 失敗',unit:'次'},
+ {id:'nat',cat:'21 點：湊到 21',name:'天選開局',type:'count',v:()=>H('nat'),first:1,step:10,can:1,more:2,text:'開局就 21 點',unit:'次'},
+ {id:'dnat',cat:'21 點：湊到 21',name:'咪咪手氣真好',type:'count',v:()=>H('dnat'),first:1,step:10,can:1,more:2,text:'咪咪開局 21 點',unit:'次'},
+ {id:'both',cat:'21 點：湊到 21',name:'英雄所見略同',type:'count',v:()=>H('both'),first:1,step:3,can:5,more:5,text:'雙方開局都是 21 點',unit:'次'},
+ {id:'tie21',cat:'21 點：湊到 21',name:'誰也不讓誰',type:'count',v:()=>H('tie21'),first:1,step:5,can:3,more:3,text:'雙方 21 點平手',unit:'次'},
+ {id:'all21',cat:'21 點：湊到 21',name:'全押二十一',type:'count',v:()=>H('all21'),first:1,step:10,can:5,more:5,text:'All in 那場拿到 21 點',unit:'次'},
+ {id:'five21',cat:'21 點：湊到 21',name:'五福臨門',type:'count',v:()=>H('five21'),first:1,step:5,can:10,more:10,text:'五張牌剛好 21 點',unit:'次'},
+ {id:'row21',cat:'21 點：湊到 21',name:'停不下來',type:'tier',v:()=>K('row21'),at:[2,3,4,5],can:[3,5,10,20],hide:3,text:n=>`連續 ${n} 次 21 點`,now:()=>L.r21||0},
+ {id:'low',cat:'21 點：特殊牌型',name:'以小博大',type:'tier',v:()=>K('low'),at:[8,10,13],can:[1,2,3],text:n=>`小於 ${23-n} 點獲勝`},
+ {id:'light',cat:'21 點：特殊牌型',name:'身輕如燕',type:'tier',v:()=>K('light'),at:[5,8,10,12,13],can:[3,5,8,10,20],hide:5,text:n=>`五張牌小於 ${23-n} 點（A 算 1）`},
+ {id:'aces',cat:'21 點：特殊牌型',name:'A 收藏家',type:'tier',v:()=>K('aces'),at:[2,3,4],can:[1,10,20],hide:3,text:n=>`手上有 ${n} 張 A`},
+ {id:'space',cat:'21 點：特殊牌型',name:'爆到外太空',type:'count',v:()=>H('b30'),first:1,step:5,can:5,more:3,text:'爆牌到 30 點',unit:'次'},
+ {id:'close',cat:'21 點：特殊牌型',name:'差一點點',type:'count',v:()=>H('l20'),first:1,step:10,can:2,more:2,text:'拿 20 點卻輸',unit:'次'},
+ {id:'streak',cat:'21 點：連勝',name:'連勝',type:'tier',v:()=>L.streak||0,at:[2,3,5,8,10,12,15],can:[1,2,3,5,8,10,20],hide:7,text:n=>`21 點連贏 ${n} 場`,now:()=>L.run||0},
+ {id:'fish10',cat:'轉盤',name:'小魚上鉤',type:'count',v:()=>H('x10'),first:1,step:10,can:3,more:3,text:'轉到 10 倍',unit:'次'},
+ {id:'fish25',cat:'轉盤',name:'大魚上鉤',type:'count',v:()=>Q.jack||0,first:1,step:10,can:5,more:5,text:'轉到 25 倍',unit:'次'},
+ {id:'lowrisk',cat:'轉盤',name:'低風險？',type:'count',v:()=>H('low3'),first:1,step:5,can:5,more:3,text:'低風險連輸 3 次',unit:'次',secret:1},
+ {id:'dry',cat:'轉盤',name:'越挫越勇',type:'count',v:()=>H('dry'),first:1,step:5,can:3,more:2,text:'連續 10 次沒中',unit:'次'},
+ {id:'pet',cat:'彩蛋',name:'摸摸大師',type:'count',v:()=>H('pet'),first:100,can:3,text:'摸咪咪',unit:'下',secret:1},
+ {id:'feeder',cat:'彩蛋',name:'準時送飯',type:'count',v:()=>W.wrun||0,first:7,can:10,text:'連續叫醒咪咪',unit:'天'},
+ {id:'owl',cat:'彩蛋',name:'夜貓子',type:'count',v:()=>H('owl'),first:1,can:2,text:'半夜 3 點到 4 點玩一場',unit:'次',secret:1}];
+const levelOf=a=>{const v=a.v();if(a.type=='tier')return a.at.filter(n=>v>=n).length;if(a.type=='digit')return v<1e5?0:String(Math.floor(v)).length-5;return v<a.first?0:a.step?1+Math.floor((v-a.first)/a.step):1};
+const gotLv=a=>W.v?.[a.id]||0;
+const cansOf=(a,l)=>!l?0:a.type=='tier'?a.can.slice(0,l).reduce((x,y)=>x+y,0):a.can+(l-1)*(a.more||0);
+/* ===== 造型：price 罐頭，until 是台灣時間最後一天。罐頭餘額＝成就給的－買造型花的，不另外存，所以不會算錯 ===== */
+const SHOP=[{id:'santa',name:'聖誕帽',price:0,until:'2027-01-01',
+ art:'<g transform="translate(110 59) rotate(22) scale(1.75)" stroke-width="2.3"><path class="k" d="M-20 0C-18-22-8-40 8-42C22-42 32-32 34-18C28-26 22-27 17-24C20-16 20-8 20 0Z"/><path d="M17-24C15-29 11-31 6-31" stroke-width="1.7"/><path class="f" d="M-22-6Q0-12 22-6Q27-5 26 1Q25 7 20 6Q0 1-20 6Q-25 7-26 1Q-27-5-22-6Z"/><circle class="f" cx="35" cy="-13" r="7"/></g>'}];
+const owns=x=>!!W.o?.[x.id];
+const cans=()=>ACH.reduce((t,a)=>t+cansOf(a,gotLv(a)),0)-SHOP.reduce((t,x)=>t+(owns(x)?x.price:0),0);
+const CAN='<svg class="can" viewBox="0 0 40 36" aria-hidden="true"><path d="M4 8V28C4 31.500 11 34 20 34S36 31.500 36 28V8"/><ellipse cx="20" cy="8" rx="16" ry="5.500"/><path d="M11 22.500C14 18 20 18 24 22L30 18.500V26.500L24 23C20 27 14 27 11 22.500Z"/></svg>';
 
 /* ===== 遊戲清單：之後加新遊戲，在這裡加一筆，再做一個 <main id="v-遊戲id"> ===== */
 const WHEEL='<svg class="wheel" viewBox="0 0 120 128" aria-hidden="true"><g class="spin"><circle cx="60" cy="70" r="52"/><circle cx="60" cy="70" r="43"/>'+[...Array(12)].map((_,i)=>`<path d="M60 58V27" transform="rotate(${i*30} 60 70)"/>`).join('')+[0,3,6,9].map(i=>`<path class="f" d="M60 32l4 6-4 6-4-6z" transform="rotate(${i*30+15} 60 70)"/>`).join('')+'<circle cx="60" cy="70" r="12"/><circle class="f" cx="60" cy="70" r="3.5"/></g><path class="f" d="M52 4H68L60 20Z"/></svg>';
@@ -320,12 +408,39 @@ function act(g,a){
  else if(g.p.length>=5)g.end=['win',g.bet,'五張免戰，直接贏！',1];
  else if(p==21&&!(g.p.length==4&&hardTotal(g.p)<=11))finish(g)}
 
+// maxb 最高下注、loss 單場最多虧、ties 最長連續平手、tie 目前連續平手、ls 最長連敗、lrun 目前連敗、lb 這一局開始前就有的連敗
 // net 總獲利、bet 總下注、tn 有記到獲利的局數；streak 最長連勝、top 單局最多贏、run 目前連勝
-const blank=()=>({n:0,win:0,lose:0,push:0,cw:0,cl:0,five:0,nat:0,net:0,bet:0,tn:0,streak:0,top:0,run:0});
+const blank=()=>({n:0,win:0,lose:0,push:0,cw:0,cl:0,five:0,nat:0,net:0,bet:0,tn:0,streak:0,top:0,run:0,maxb:0,loss:0,ties:0,tie:0,ls:0,lrun:0,lb:0});
 function record(S,g){const[r,m,t,skip]=g.end;S.n++;S[r]++;W.chips+=m;
  if(t.startsWith('五張'))S.five++;if(t.includes('天然'))S.nat++;
  if(!skip&&r!='push'&&g.ok)S[r=='win'?'cw':'cl']++;
- S.net+=m;S.bet+=g.bet*g.m;S.tn++;S.top=Math.max(S.top,m);if(r=='win')S.streak=Math.max(S.streak,++S.run);else if(r=='lose')S.run=0}
+ S.net+=m;S.bet+=g.bet*g.m;S.tn++;S.top=Math.max(S.top,m);if(r=='win'){S.streak=Math.max(S.streak,++S.run);S.lrun=S.lb=0}else if(r=='lose'){S.run=0;S.ls=Math.max(S.ls,++S.lrun)}
+ S.maxb=Math.max(S.maxb,g.bet*g.m);S.loss=Math.max(S.loss,-m);S.tie=r=='push'?S.tie+1:0;S.ties=Math.max(S.ties,S.tie)}
+
+/* ===== 成就檢查與通知 ===== */
+const ROMAN=n=>{let s='';for(const[v,t]of[[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){s+=t;n-=v}return s};
+const multi=a=>a.type!='count'||a.step;
+const hit=k=>{(W.h??={})[k]=(W.h[k]||0)+1},high=(k,v)=>{(W.k??={})[k]=Math.max(W.k[k]||0,v)};
+let news=[],showing=false;
+// 有沒有升級；先記下來，等牌翻完、轉盤停了才通知，免得提早破梗
+function check(){if(acct&&!W.base)return;high('chips',W.chips);let any=false;
+ for(const a of ACH){const l=levelOf(a),was=gotLv(a);if(l>was){(W.v??={})[a.id]=l;news.push({name:a.name+(multi(a)?' '+ROMAN(l):''),can:cansOf(a,l)-cansOf(a,was)});any=true}}
+ if(any){keep();soon()}}
+async function flush(){if(showing||!news.length||busy||spinning)return;showing=true;const el=$('toast');
+ while(news.length){let n=news.shift();if(news.length>2){n={name:`一次解開 ${news.length+1} 個成就`,can:news.reduce((t,x)=>t+x.can,n.can)};news=[]}
+  el.innerHTML=`<span class="lid">${CAN}</span><span><small>成就解鎖</small><b>${n.name}</b></span><em>+${n.can}</em>`;el.classList.add('on');money();if(now=='medals')medals();
+  await new Promise(k=>setTimeout(k,2600));el.classList.remove('on');await new Promise(k=>setTimeout(k,300))}
+ showing=false}
+const night=()=>{if(new Date(Date.now()+skew+288e5).getUTCHours()==3)hit('owl')};
+function medalHand(g){const p=total(g.p),q=total(g.q),res=g.end[0],mine=g.p.length==2&&p==21,his=g.q.length==2&&q==21;
+ if(mine)hit('nat');if(his)hit('dnat');if(mine&&his)hit('both');if(res=='push'&&p==21)hit('tie21');
+ if(g.all){if(p==21)hit('all21');if(res=='win')hit('aw');if(res=='lose')hit('al')}
+ if(g.p.length>=5&&p<=21){if(p==21)hit('five21');high('light',22-hardTotal(g.p))}
+ L.r21=p==21?(L.r21||0)+1:0;high('row21',L.r21);if(res=='win')high('low',22-p);high('aces',g.p.filter(c=>c.r==1).length);
+ if(p>=30)hit('b30');if(res=='lose'&&p==20)hit('l20');high('bet',g.bet*g.m);night();check()}
+function medalSpin(m,b,all){high('bet',b);if(all)hit(m?'aw':'al');if(m==10)hit('x10');
+ if(rk==0){Q.lr=m?0:(Q.lr||0)+1;if(Q.lr==3){hit('low3');Q.lr=0}}
+ Q.dry=m?0:(Q.dry||0)+1;if(Q.dry==10){hit('dry');Q.dry=0}night();check()}
 
 let skew=0,waking=false; // 咪咪正在被叫醒
 /* ===== 莊家貓的表情：每種心情只換眼睛和嘴 ===== */
@@ -337,10 +452,11 @@ const CAT={idle:dot(70)+dot(106)+MOUTH,
  wow:'<circle cx="69" cy="90" r="11"/><circle cx="107" cy="90" r="11"/><circle class="f" cx="69" cy="90" r="3.5"/><circle class="f" cx="107" cy="90" r="3.5"/><ellipse class="f" cx="88" cy="110" rx="4" ry="5.5"/>',
  sleep:'<path d="M61 95q8 7 17 0M98 95q8 7 17 0"/><path d="M79 105q9 9 18 0"/><path class="drool" d="M97 107C95 116 91 120 91 125a6 6 0 0 0 12 0C103 120 99 116 97 107Z"/>',
  pet:'<path d="M62 90q8 9 16 0M98 90q8 9 16 0"/>'+MOUTH+'<path class="f love" d="M152 52L141 40C134 32 144 22 152 31C160 22 170 32 163 40Z"/>'};
-const BODY='<svg viewBox="0 0 280 172" aria-hidden="true"><path class="tail" d="M214 160C252 166 264 134 250 110C238 90 246 62 268 66C280 70 274 84 264 80"/><g class="all"><path class="blob" d="M36 166C14 126 26 84 52 71L55 45Q57 38 62 43L77 61Q88 58 100 61L116 43Q121 38 123 45L127 71C146 82 168 70 190 80C224 96 232 136 219 166Q217 170 211 170H42Q38 170 36 166Z"/><g class="face"></g></g></svg>';
-function mood(el,m){el.dataset.mood=m;if(!el.firstElementChild)el.innerHTML=BODY;el.querySelector('.face').innerHTML=CAT[m]}
+const BODY='<svg viewBox="0 0 280 172" aria-hidden="true"><path class="tail" d="M214 160C252 166 264 134 250 110C238 90 246 62 268 66C280 70 274 84 264 80"/><g class="all"><path class="blob" d="M36 166C14 126 23 87 45 74L46 48Q48 41 54 45L68 62Q88 57 109 62L124 45Q130 41 132 48L134 73C151 82 169 71 190 80C224 96 232 136 219 166Q217 170 211 170H42Q38 170 36 166Z"/><g class="wear"></g><g class="face"></g></g></svg>';
+const dress=(el,id=W.wear)=>{const g=el.querySelector('.wear');if(g){g.innerHTML=SHOP.find(x=>x.id==id)?.art||'';el.classList.toggle('hatted',!!g.innerHTML)}},dressAll=()=>{for(const el of document.querySelectorAll('.cat:not(.model)'))dress(el)};
+function mood(el,m){el.dataset.mood=m;if(!el.firstElementChild){el.innerHTML=BODY;dress(el)}el.querySelector('.face').innerHTML=CAT[m]}
 for(const el of document.querySelectorAll('.cat')){mood(el,'idle');let back=0,was='idle';
- el.addEventListener('click',()=>{if(el.id=='mimi'&&(waking||el.classList.contains('asleep')))return wake();if(!back)was=el.dataset.mood;clearTimeout(back);mood(el,'pet');el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');back=setTimeout(()=>{back=0;if(el.dataset.mood=='pet')mood(el,was)},900)})}
+ el.addEventListener('click',()=>{if(el.id=='mimi'&&(waking||el.classList.contains('asleep')))return wake();hit('pet');keep();soon();check();flush();if(!back)was=el.dataset.mood;clearTimeout(back);mood(el,'pet');el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');back=setTimeout(()=>{back=0;if(el.dataset.mood=='pet')mood(el,was)},900)})}
 
 /* ===== 21 點：畫面 ===== */
 const MIN=100;
@@ -377,26 +493,27 @@ function settle(show){const g=G,over=!g||!!g.end,broke=over&&W.chips<100;busy=fa
  else if(!over)say(resumed?'上次這局還沒打完，打完就能重新下注':'輪到你',1);
  else{say(g.end[2]+(broke?'，破產了':''));$('dt').textContent=total(g.q);mood($('face'),{win:'sad',lose:'happy',push:'push'}[g.end[0]]);
   if(show&&g.end[1]){$('delta').textContent=(g.end[1]>0?'+':'')+num(g.end[1]);void $('delta').offsetWidth;$('delta').className='go'}}
- $('chips').parentNode.classList.toggle('long',W.chips>=1e6);roll(W.chips);
+ $('chips').parentNode.classList.toggle('long',W.chips>=1e6);$('chips').parentNode.classList.toggle('xlong',W.chips>=1e9);roll(W.chips);
  $('deal').hidden=!over||broke;$('reset').hidden=!broke;$('bets').hidden=!over||broke;$('stake').hidden=over;$('stakeN').textContent=g?num(g.bet*g.m):'';if(over)setBet(bet);
  for(const b of['hit','stand','double']){$(b).hidden=over;$(b).disabled=false}
  $('double').disabled=!over&&(g.p.length!=2||W.chips<2*G.bet);
  $('tally').textContent=L.n?`${num(L.n)} 場，勝 ${num(L.win)}、敗 ${num(L.lose)}、和 ${num(L.push)}`:'';
  if(over&&g)readyAt=Date.now()+300;
+ if(over)flush();
  if(wasIn){wasIn=false;const b=[...document.querySelectorAll('.acts .btn')].find(b=>!b.hidden);if(document.activeElement.hidden||!document.activeElement.closest('.acts')||document.activeElement.disabled)b.focus({preventScroll:true})}}
 let wasIn=false,resumed=false;
-function step(f){if(busy)return;wasIn=!!document.activeElement.closest('.acts');resumed=false;f();if(G&&G.end){newRun();record(L,G);runTop('',G.end[1],L.run);bust();soon()}draw()}
-$('deal').onclick=()=>{setBet($('bet').value);if(Date.now()<readyAt||!bet||(G&&!G.end))return;step(()=>{seen=[0,0];L.last=bet;G=start(bet)})};
+function step(f){if(busy)return;wasIn=!!document.activeElement.closest('.acts');resumed=false;f();if(G&&G.end){newRun();record(L,G);runTop('',G.end[1],L.run,0,G.bet*G.m,L.tie,L.lrun-L.lb);bust();medalHand(G);soon()}draw()}
+$('deal').onclick=()=>{setBet($('bet').value);if(Date.now()<readyAt||!bet||(G&&!G.end))return;step(()=>{seen=[0,0];L.last=bet;const all=bet>=W.chips;G=start(bet);G.all=all})};
 for(const a of['hit','stand','double'])$(a).onclick=()=>{if(!G||G.end||(a=='double'&&(G.p.length!=2||W.chips<2*G.bet)))return;step(()=>act(G,a))};
 $('bet').onchange=()=>setBet($('bet').value);$('bet').onfocus=()=>$('bet').select();
 $('bet').onkeydown=e=>{if(e.key=='Enter')$('bet').blur()};
 for(const b of document.querySelectorAll('[data-add]'))b.onclick=()=>setBet(bet+ +b.dataset.add);
 $('b0').onclick=()=>setBet(0);$('blast').onclick=()=>setBet(L.last);$('bhalf').onclick=()=>setBet(W.chips/2);$('ball').onclick=()=>setBet(W.chips);
-const restart=all=>{if(all){L=blank();Q=rblank();W.broke=W.done=0;W.b={};W.c={}}W.chips=START;bet=MIN;G=null;seen=[0,0];draw();soon()};
+const restart=all=>{if(all){L=blank();Q=rblank();W.broke=W.done=0;W.b={};W.c={};if(W.k)W.k.bet=0}W.chips=START;bet=MIN;G=null;seen=[0,0];draw();soon()};
 $('reset').onclick=()=>{if(Date.now()>readyAt)restart(false)};
 $('rules').onclick=()=>$('book').showModal();$('shut').onclick=()=>$('book').close();
 $('book').onclick=e=>{if(e.target==$('book'))$('book').close()};
-let sure=0;const unsure=()=>{clearTimeout(sure);sure=0;label('wipe','重設籌碼和戰績')};
+let sure=0;const unsure=()=>{clearTimeout(sure);sure=0;label('wipe','重設籌碼和統計')};
 $('wipe').onclick=()=>{if(sure){unsure();restart(true);$('book').close()}else{label('wipe','確定重設？再按一次');sure=setTimeout(unsure,4000)}};
 
 /* ===== 轉盤：每格機率相同，cells 就是跑過去的順序，改數字就能改倍率 ===== */
@@ -405,14 +522,14 @@ const RISK=[
  {name:'中',odds:'1/2',cells:[4,0,1.5,0,2,0,1.5,0,1.5,0,2,0,1.5,0,1.5,0,2,0,1.5,0]},
  {name:'高',odds:'1/8',cells:[12,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,6.5,0,0,0,0,0,0,0]},
  {name:'超高',odds:'1/16',cells:[25,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}];
-const rblank=()=>({n:0,win:0,lose:0,net:0,bet:0,jack:0,streak:0,top:0,x:0,run:0});
+const rblank=()=>({n:0,win:0,lose:0,net:0,bet:0,jack:0,streak:0,top:0,x:0,run:0,maxb:0,loss:0,ls:0,lrun:0,lb:0});
 let Q=rblank(),rb=MIN,rk=0,pos=0,spinning=false,rtimer=0,rroll=0,rshown=0;
 const avail=()=>Math.max(0,W.chips-(G&&!G.end?G.bet*G.m:0)); // 21 點沒打完的那局押著的不能再拿來下注
 const pick=n=>{const m=Math.floor(2**32/n)*n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
 // 「一局」＝從有籌碼玩到破產。破產後先留著給人看，下一場開始時才翻到新的一局
 const over=()=>(W.broke||0)>(W.done||0);
-const newRun=()=>{if(over()){W.b={};for(const k of BASE)W.b[k]=got_(k);W.c={};W.done=W.broke}};
-const runTop=(p,gain,run,x)=>{const c=W.c??={},up=(k,v)=>{c[p+k]=Math.max(c[p+k]||0,v)};up('top',gain);up('streak',run);if(x)up('x',x)};
+const newRun=()=>{if(over()){W.b={};for(const k of BASE)W.b[k]=got_(k);W.c={};W.done=W.broke;L.lb=L.lrun;Q.lb=Q.lrun}};
+const runTop=(p,gain,run,x,b,tie,lost)=>{const c=W.c??={},up=(k,v)=>{c[p+k]=Math.max(c[p+k]||0,v)};up('top',gain);up('loss',-gain);up('maxb',b);if(tie)up('ties',tie);if(lost>0)up('ls',lost);up('streak',run);if(x)up('x',x)};
 const bust=()=>{if(W.chips<MIN)W.broke=(W.broke||0)+1}; // 每局結算後檢查，低於 100 算破產一次
 const back=(b,m)=>Math.floor(Math.round(b*m*10)/10); // 拿回多少，小數捨去
 // 倍率帶：同一組格子重複好幾份，pos 是指針現在對到第幾格（可以有小數）
@@ -435,7 +552,7 @@ function rset(v){const max=avail();v=Math.floor(+v)||0;rb=v<=0||max<MIN?0:Math.m
  $('rbet').disabled=spinning;for(const b of document.querySelectorAll('[data-radd]'))b.disabled=spinning||rb>=max;
  $('r0').disabled=spinning||!rb;$('rlast').disabled=spinning||!Q.last||Q.last>max;$('rhalf').disabled=spinning||max<MIN*2;$('rall').disabled=spinning||max<MIN;
  for(const b of $('risks').children)b.disabled=spinning}
-function rcount(to){cancelAnimationFrame(rroll);const el=$('rchips'),from=rshown,t0=performance.now();el.parentNode.classList.toggle('long',Math.max(from,to)>=1e6);if(calm.matches||from==to){rshown=to;el.textContent=num(to);return}
+function rcount(to){cancelAnimationFrame(rroll);const el=$('rchips'),from=rshown,t0=performance.now();el.parentNode.classList.toggle('long',Math.max(from,to)>=1e6);el.parentNode.classList.toggle('xlong',Math.max(from,to)>=1e9);if(calm.matches||from==to){rshown=to;el.textContent=num(to);return}
  const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/600));rshown=Math.round(from+(to-from)*(1-(1-k)**3));el.textContent=num(rshown);if(k<1)rroll=requestAnimationFrame(f)};rroll=requestAnimationFrame(f)}
 const rsay=(t,q)=>{$('rmsg').textContent=t;$('rmsg').className=q?'quiet':''};
 // fresh：剛進來或換風險，盤面重畫、清掉上次結果
@@ -448,9 +565,9 @@ $('risks').onclick=e=>{const b=e.target.closest('.btn');if(!b||spinning)return;r
 function spin(){if(spinning)return;rset($('rbet').value);if(!rb)return;
  const c=RISK[rk].cells,n=c.length,i=pick(n),m=c[i],gain=back(rb,m)-rb,slow=calm.matches?0:4400,disc=$('disc');
  // 先入帳再播動畫，轉到一半關掉也不會賴帳
- newRun();W.chips+=gain;bust();Q.n++;Q.net+=gain;Q.bet+=rb;Q.last=rb;Q.top=Math.max(Q.top,gain);Q.x=Math.max(Q.x,m);if(m==25)Q.jack++;
- if(m){Q.win++;Q.streak=Math.max(Q.streak,++Q.run)}else{Q.lose++;Q.run=0}
- runTop('r_',gain,Q.run,m);
+ const all=rb>=W.chips;newRun();W.chips+=gain;bust();Q.n++;Q.net+=gain;Q.bet+=rb;Q.last=rb;Q.top=Math.max(Q.top,gain);Q.maxb=Math.max(Q.maxb,rb);Q.loss=Math.max(Q.loss,-gain);Q.x=Math.max(Q.x,m);if(m==25)Q.jack++;
+ if(m){Q.win++;Q.streak=Math.max(Q.streak,++Q.run);Q.lrun=Q.lb=0}else{Q.lose++;Q.run=0;Q.ls=Math.max(Q.ls,++Q.lrun)}
+ runTop('r_',gain,Q.run,m,rb,0,Q.lrun-Q.lb);medalSpin(m,rb,all);
  spinning=true;landed=null;const typed=rb;rset(rb);rb=typed;$('rbet').value=rb;keep();soon();
  rsay('');disc.classList.remove('done');disc.querySelector('.hit')?.classList.remove('hit');mood($('rcat'),'wow');$('rcat').classList.add('dizzy');$('rdelta').className='';
  // 至少跑 60 格，最後停在抽中那一格的正中間
@@ -459,7 +576,7 @@ function spin(){if(spinning)return;rset($('rbet').value);if(!rb)return;
  const stop=pos+dist;
  rtimer=setTimeout(()=>{spinning=false;go=null;pos=stop;place();landed=m;disc.children[pad+((Math.round(stop)%n)+n)%n].classList.add('hit');disc.classList.add('done');$('rcat').classList.remove('dizzy');mood($('rcat'),m?'sad':'happy');
   rsay((m?`中了 ${m} 倍，拿回 ${num(typed+gain)}`:'沒中')+(W.chips<MIN?'，破產了':''));$('rdelta').textContent=(gain>0?'+':'')+num(gain);void $('rdelta').offsetWidth;$('rdelta').className='go';
-  rdraw();if(document.activeElement==document.body&&now=='roulette')($('rreset').hidden?$('spin'):$('rreset')).focus({preventScroll:true})},slow+80)}
+  rdraw();flush();if(document.activeElement==document.body&&now=='roulette')($('rreset').hidden?$('spin'):$('rreset')).focus({preventScroll:true})},slow+80)}
 $('spin').onclick=spin;$('rreset').onclick=()=>{restart(false);rdraw(true)};
 $('rbet').onchange=()=>{rset($('rbet').value);keep()};$('rbet').onfocus=()=>$('rbet').select();$('rbet').onkeydown=e=>{if(e.key=='Enter')$('rbet').blur()};
 for(const b of document.querySelectorAll('[data-radd]'))b.onclick=()=>{rset(rb+ +b.dataset.radd);keep()};
@@ -483,10 +600,11 @@ function look(e){for(const s of document.querySelectorAll('.cat')){if(s.dataset.
 /* ===== 每日小魚乾：台灣時間每天 0:00 之後，咪咪會睡著，叫醒牠就能領 ===== */
 let now=null;
 const GIFT=5000,mimi=$('mimi'),dayOf=ms=>new Date(ms+288e5).toISOString().slice(0,10),today=()=>dayOf(Date.now()+skew); // UTC+8 的日期；登入後 skew 會校正成伺服器時間
+const runDay=(last,n)=>last&&dayOf(Date.parse(last)+864e5-288e5)==today()?(n||1)+1:1; // 昨天有叫醒就接著算
 const due=()=>!(acct&&!W.base)&&(!W.day||today()>W.day);
 const mini=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(.8)"><path d="M3 14C10 3 25 2 35 13L47 4Q43 14 47 24L35 15C25 26 10 25 3 14Z" fill="#000"/><circle class="f" cx="11.5" cy="12" r="2.4"/></g>`;
 const DREAM=(()=>{const cx=192,cy=-14,n=10,p=[...Array(n)].map((_,i)=>{const a=i/n*2*Math.PI;return[(cx+72*Math.cos(a)).toFixed(1),(cy+44*Math.sin(a)).toFixed(1)]});
- return`<g class="dream"><path class="cloud" d="M${p[0]}${[...p.slice(1),p[0]].map(q=>`A25 23 0 0 1 ${q}`).join('')}Z"/><circle class="cloud" cx="143" cy="50" r="6"/><circle class="cloud" cx="133" cy="62" r="3"/><g class="little">${mini(158,6,-112)+mini(203,8,-68)+mini(181,9,-90)}<path class="basket" d="M153 -8H231L221 24Q220 27 216 27H168Q164 27 163 24Z"/><path d="M157 4H227M161 16H223M176 -8L180 27M192 -8V27M208 -8L204 27"/></g></g>`})();
+ return`<g class="dream"><g class="in"><path class="cloud" d="M${p[0]}${[...p.slice(1),p[0]].map(q=>`A25 23 0 0 1 ${q}`).join('')}Z"/><circle class="cloud" cx="143" cy="50" r="6"/><circle class="cloud" cx="133" cy="62" r="3"/><g class="little">${mini(158,6,-112)+mini(203,8,-68)+mini(181,9,-90)}<path class="basket" d="M153 -8H231L221 24Q220 27 216 27H168Q164 27 163 24Z"/><path d="M157 4H227M161 16H223M176 -8L180 27M192 -8V27M208 -8L204 27"/></g></g></g>`})();
 const BURST='<g class="burst" style="transform-origin:192px -14px">'+[...Array(12)].map((_,i)=>`<path d="M192 -72V-90" transform="rotate(${i*30} 192 -14)"/>`).join('')+'</g>';
 function nap(){if(now!='home'||waking)return;const on=due(),was=mimi.classList.contains('asleep');
  $('line').textContent=on?'咪咪睡著了，戳牠一下。':'挑一張牌，跟咪咪玩一局。';mimi.setAttribute('aria-label',on?`咪咪睡著了，叫醒牠可以拿到 ${num(GIFT)} 小魚乾`:'咪咪');
@@ -499,7 +617,7 @@ async function wake(){if(waking)return;
   return gift(W.chips-GIFT)}
  const fresh=load(ns+'wallet',W);if(Number.isFinite(fresh.chips))W=fresh; // 另一個分頁可能已經領過
  if(!due()){purse(W.chips);nap();return}
- W.chips+=GIFT;W.day=today();keep();return gift(W.chips-GIFT)} // 先入帳，動畫中途離開也不會少
+ W.chips+=GIFT;W.wrun=runDay(W.day,W.wrun);W.day=today();keep();return gift(W.chips-GIFT)} // 先入帳，動畫中途離開也不會少
 async function gift(before){waking=true;mimi.classList.remove('hop');
  const svg=mimi.firstElementChild,from=svg.querySelector('.cloud').getBoundingClientRect(),pause=t=>new Promise(k=>setTimeout(k,t));
  mood(mimi,'wow');$('line').textContent=`拿到 ${num(GIFT)} 小魚乾！`;mimi.setAttribute('aria-label','咪咪');
@@ -511,9 +629,9 @@ async function gift(before){waking=true;mimi.classList.remove('hop');
    try{await d.animate([{transform:at(x0,y0,0,.3)},{transform:at(x1,y1,spin,1),offset:.3,easing:'ease-out'},{transform:at(x1,y1+10,spin+20,1),offset:.5,easing:'cubic-bezier(.6,0,.9,.6)'},{transform:at(to.left+to.width/2,to.top+to.height/2,0,.8)}],{duration:1100+i*110,easing:'cubic-bezier(.1,.8,.3,1)',fill:'both'}).finished}catch(e){}
    d.remove();got++;purse(before+GIFT*got/N);$('purse').querySelector('.fish')?.animate([{transform:'scale(1.35)'},{transform:'none'}],160)}));
   svg.querySelector('.dream')?.remove();svg.querySelector('.burst')?.remove();mimi.classList.remove('pop','jump')}
- got=0;purse(W.chips);mimi.classList.remove('asleep');await pause(500);mood(mimi,'idle');await pause(1200);waking=false;nap()}
+ got=0;check();purse(W.chips);mimi.classList.remove('asleep');flush();await pause(500);mood(mimi,'idle');await pause(1200);waking=false;nap()}
 let got=0;
-const purse=n=>{const b=$('purse').querySelector('b');if(b)b.textContent=num(Math.round(n))};
+const purse=n=>{const b=$('purse').querySelector('b');if(b){b.textContent=num(Math.round(n));fitPurse()}};function fitPurse(){const p=$('purse'),b=p.querySelector('b');if(!b)return;b.style.fontSize='';const w=b.getBoundingClientRect().width;if(!w)return;const kids=[...p.children].reduce((s,e)=>{const c=getComputedStyle(e);return s+e.getBoundingClientRect().width+parseFloat(c.marginLeft)+parseFloat(c.marginRight)},0)-w;const room=innerWidth-32-kids;if(w>room)b.style.fontSize=Math.max(16,Math.floor(44*room/w))+'px'}addEventListener('resize',()=>fitPurse());
 mimi.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();mimi.click()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)nap();sync()});
 (function midnight(){setTimeout(()=>{nap();midnight()},864e5-(Date.now()+288e5)%864e5+300)})();
@@ -522,47 +640,49 @@ addEventListener('storage',e=>{if(e.key=='acct')return location.reload();
  if(e.key==ns+'roulette'){const s=load(e.key,null);if(s?.Q)Q=Object.assign(rblank(),s.Q)}
  if(e.key==ns+'wallet'){const w=load(e.key,null);if(w&&Number.isFinite(w.chips)&&!waking){W=w;refresh()}}});
 
-/* ===== 帳號：Firebase 管密碼，Firestore 存籌碼和戰績 ===== */
+/* ===== 帳號：Firebase 管密碼，Firestore 存籌碼和統計 ===== */
 const SDK='https://www.gstatic.com/firebasejs/13.5.1/',CONFIG={apiKey:'AIzaSyCIS_xhnREQ9ZzBqCYTOVj2-k5rwlVEauA',authDomain:'mimi-ra1s1n.firebaseapp.com',projectId:'mimi-ra1s1n',storageBucket:'mimi-ra1s1n.firebasestorage.app',messagingSenderId:'564510063269',appId:'1:564510063269:web:ece70d1172d48a7cd46b4c'};
 const BASE=['n','win','lose','push','five','nat','net','bet','tn','r_n','r_win','r_lose','r_net','r_bet','r_jack'];
-const KEYS=['n','win','lose','push','cw','cl','five','nat','net','bet','tn','r_n','r_win','r_lose','r_net','r_bet','r_jack','a_broke','a_done',...BASE.map(k=>'b_'+k)],TOPS=['streak','top','r_streak','r_top','r_x','c_streak','c_top','c_r_streak','c_r_top','c_r_x'];
-const cell=k=>k.startsWith('b_')?[W.b??={},k.slice(2)]:k.startsWith('c_')?[W.c??={},k.slice(2)]:k.startsWith('r_')?[Q,k.slice(2)]:k.startsWith('a_')?[W,k.slice(2)]:[L,k],got_=k=>{const[o,f]=cell(k);return o[f]||0},put_=(k,v)=>{const[o,f]=cell(k);o[f]=v};
-const snap=()=>({chips:W.chips,s:KEYS.map(got_),m:TOPS.map(got_)});
+const KEYS=['n','win','lose','push','cw','cl','five','nat','net','bet','tn','r_n','r_win','r_lose','r_net','r_bet','r_jack','a_broke','a_done',...BASE.map(k=>'b_'+k),...['nat','dnat','both','tie21','all21','five21','aw','al','b30','l20','x10','low3','dry','pet','owl'].map(k=>'h_'+k)],
+ TOPS=['streak','top','r_streak','r_top','r_x','c_streak','c_top','c_r_streak','c_r_top','c_r_x','maxb','loss','ties','r_maxb','r_loss','c_maxb','c_loss','c_ties','c_r_maxb','c_r_loss','ls','r_ls','c_ls','c_r_ls',...['chips','bet','row21','low','light','aces'].map(k=>'k_'+k),...ACH.map(a=>'v_'+a.id),...SHOP.map(x=>'o_'+x.id)];
+const cell=k=>/^[hkvo]_/.test(k)?[W[k[0]]??={},k.slice(2)]:k.startsWith('b_')?[W.b??={},k.slice(2)]:k.startsWith('c_')?[W.c??={},k.slice(2)]:k.startsWith('r_')?[Q,k.slice(2)]:k.startsWith('a_')?[W,k.slice(2)]:[L,k],got_=k=>{const[o,f]=cell(k);return o[f]||0},put_=(k,v)=>{const[o,f]=cell(k);o[f]=v};
+const snap=()=>({chips:W.chips,s:KEYS.map(got_),m:TOPS.map(got_),w:W.wear||''});
 const diff=(a,b)=>({chips:a.chips-b.chips,s:KEYS.map((_,i)=>(a.s[i]||0)-(b.s[i]||0))}),moved=d=>!!(d.chips||d.s.some(Boolean));
 const add=(s,d)=>s.map((x,i)=>/net$/.test(KEYS[i])?x+d[i]:Math.max(0,x+d[i]));
 const best=(cloud,mine,was)=>TOPS.map((_,i)=>{const a=mine?.[i]||0;return a<(was?.[i]||0)?a:Math.max(cloud[i],a)}); // 比上次對帳還小＝玩家重設過
+const same=(a,b)=>!moved(diff(a,b))&&TOPS.every((_,i)=>(a.m?.[i]||0)==(b.m?.[i]||0))&&(a.w||'')==(b.w||'');
 const statObj=(s,m)=>Object.fromEntries([...KEYS.map((k,i)=>[k,s[i]]),...TOPS.map((k,i)=>[k,m[i]])]);
 let A,F,au,db,cloud=null,later=0,signing=false,chain=Promise.resolve();
 const queue=f=>chain=chain.then(f,f); // 一次只做一件存檔
 const soon=()=>{if(cloud){clearTimeout(later);later=setTimeout(sync,1200)}};
-const unsaved=()=>!!W.base&&(!!W.sent||moved(diff(snap(),W.base)));
+const unsaved=()=>!!W.base&&(!!W.sent||!same(snap(),W.base));
 // W.base 是上次和雲端對過的數字。只送「差額」，所以兩台裝置同時玩也不會互相蓋掉；sent.id 讓重送不會重複計算
 const sync=()=>cloud?queue(()=>syncOnce(cloud)).then(()=>true,e=>{console.warn(e);if(unsaved()){clearTimeout(later);later=setTimeout(sync,15000)}return false}):Promise.resolve(false);
 async function syncOnce(c){if(!c||c!==cloud)return;
  if(W.base&&!W.sent&&unsaved()){W.sent={id:crypto.randomUUID?.()??String(Math.random()),to:snap()};keep()}
  const base=W.base,sent=base?W.sent:null,from=sent?sent.to:snap();
- const v=await F.runTransaction(db,async t=>{const d=(await t.get(c.ref)).data();let chips=d.chips,s=KEYS.map(k=>d.stats[k]||0),m=TOPS.map(k=>d.stats[k]||0);
-  if(sent&&d.op!==sent.id){const k=diff(sent.to,base);chips=Math.max(0,chips+k.chips);s=add(s,k.s);m=best(m,sent.to.m,base.m);t.update(c.ref,{chips,stats:{...d.stats,...statObj(s,m)},op:sent.id,seen:F.serverTimestamp()})}
+ const v=await F.runTransaction(db,async t=>{const d=(await t.get(c.ref)).data();let chips=d.chips,s=KEYS.map(k=>d.stats[k]||0),m=TOPS.map(k=>d.stats[k]||0),w=d.stats.wear||'';
+  if(sent&&d.op!==sent.id){const k=diff(sent.to,base);chips=Math.max(0,chips+k.chips);s=add(s,k.s);m=best(m,sent.to.m,base.m);if((sent.to.w||'')!=(base.w||''))w=sent.to.w;t.update(c.ref,{chips,stats:{...d.stats,...statObj(s,m),wear:w},op:sent.id,seen:F.serverTimestamp()})}
   else if(!c.timed)t.update(c.ref,{seen:F.serverTimestamp()});
-  return{chips,s,m,gift:d.gift}});
+  return{chips,s,m,w,run:d.stats.wrun||0,gift:d.gift}});
  if(!c.timed){const t=(await F.getDoc(c.ref)).data().seen;skew=t.toMillis()-Date.now();c.timed=true}
  if(c!==cloud)return;
- const cur=snap(),extra=diff(cur,base?from:cur),tops=base?best(v.m,cur.m,from.m):v.m;W.base={chips:v.chips,s:v.s,m:v.m};W.sent=null;W.day=v.gift?dayOf(v.gift.toMillis()):null;
- W.chips=v.chips+extra.chips;KEYS.forEach((k,i)=>put_(k,v.s[i]+extra.s[i]));TOPS.forEach((k,i)=>put_(k,tops[i]));keep();refresh();if(moved(extra))soon()}
+ const cur=snap(),extra=diff(cur,base?from:cur),tops=base?best(v.m,cur.m,from.m):v.m;W.wear=base&&cur.w!=(from.w||'')?cur.w:v.w;W.wrun=v.run;W.base={chips:v.chips,s:v.s,m:v.m,w:v.w};if(!base){bet=bet||MIN;rb=rb||MIN}W.sent=null;W.day=v.gift?dayOf(v.gift.toMillis()):null;
+ W.chips=v.chips+extra.chips;KEYS.forEach((k,i)=>put_(k,v.s[i]+extra.s[i]));TOPS.forEach((k,i)=>put_(k,tops[i]));keep();check();refresh();flush();if(unsaved())soon()}
 // 領每日小魚乾：true 領到、false 今天領過、null 連不上
 async function claim(){if(!await sync())return null;if(!due())return false;const c=cloud;
  try{return await queue(async()=>{const v=await F.runTransaction(db,async t=>{const d=(await t.get(c.ref)).data();if(d.gift&&dayOf(d.gift.toMillis())>=today())return null;
-   t.update(c.ref,{chips:d.chips+GIFT,gift:F.serverTimestamp(),seen:F.serverTimestamp()});return d.chips});
+   const run=runDay(d.gift&&dayOf(d.gift.toMillis()),d.stats.wrun);t.update(c.ref,{chips:d.chips+GIFT,gift:F.serverTimestamp(),seen:F.serverTimestamp(),stats:{...d.stats,wrun:run}});return{chips:d.chips,run}});
   if(c!==cloud)return false;W.day=today();if(v===null){keep();return false}
-  W.chips+=v-W.base.chips+GIFT;W.base.chips=v+GIFT;keep();return true})}catch(e){console.warn(e);return null}}
-function refresh(){if(now=='home'){if(!waking){purse(W.chips);nap()}}else if(now=='stats')sheets();else if(now=='roulette'){if(!spinning)rdraw()}else if(now=='blackjack'&&!busy&&shown!=W.chips)settle(false)}
+  W.chips+=v.chips-W.base.chips+GIFT;W.base.chips=v.chips+GIFT;W.wrun=v.run;keep();return true})}catch(e){console.warn(e);return null}}
+function refresh(){dressAll();money();if(now=='home'){if(!waking){purse(W.chips);nap()}}else if(PAGES[now])PAGES[now]();else if(now=='roulette'){if(!spinning)rdraw()}else if(now=='blackjack'&&!busy&&shown!=W.chips)settle(false)}
 // 換成某個帳號（或 null＝訪客）的存檔，並重畫
 function use(who){acct=who;ns=who?`u:${who.uid}:`:'';if(who)save('acct',who);else try{localStorage.removeItem('acct')}catch(e){}
- clearTimeout(timer);busy=false;if(!who)skew=0;W=load(ns+'wallet',null)||{chips:who?0:START};readLive();draw();if(now=='home'){home();nap()}if(now=='stats')sheets();if(now=='roulette')rdraw(true);badge()}
+ clearTimeout(timer);busy=false;if(!who)skew=0;W=load(ns+'wallet',null)||{chips:who?0:START};readLive();draw();if(now=='home'){home();nap()}PAGES[now]?.();if(now=='roulette')rdraw(true);dressAll();news=[];check();flush();badge()}
 function badge(){$('me').hidden=!au&&!acct;label('me',acct?acct.name:'登入')}
 async function enter(u,name){const ref=F.doc(db,'players',u.uid);
  const d=await F.runTransaction(db,async t=>{const s=await t.get(ref);if(s.exists())return{name:s.data().name};
-  const n={name:name||u.displayName||'玩家',chips:W.chips||START,stats:statObj(snap().s,snap().m),gift:W.day&&W.day>=today()?F.serverTimestamp():null,op:'',seen:F.serverTimestamp()};t.set(ref,n);return{name:n.name,born:true}});
+  const n={name:name||u.displayName||'玩家',chips:W.chips||START,stats:{...statObj(snap().s,snap().m),wear:W.wear||'',wrun:W.wrun||0},gift:W.day&&W.day>=today()?F.serverTimestamp():null,op:'',seen:F.serverTimestamp()};t.set(ref,n);return{name:n.name,born:true}});
  const who={uid:u.uid,name:d.name};
  if(d.born&&!ns)try{const k=`u:${u.uid}:bjlive`,s=localStorage.getItem('bjlive');if(s)localStorage.setItem(k,s);const q=localStorage.getItem('roulette');if(q)localStorage.setItem(`u:${u.uid}:roulette`,q);localStorage.removeItem('roulette');localStorage.removeItem('bjlive');localStorage.removeItem('wallet')}catch(e){}
  cloud={uid:u.uid,ref,timed:false};if(!acct||acct.uid!=u.uid)use(who);else{acct=who;badge()}
@@ -584,7 +704,7 @@ async function sign(make){if(signing)return;const name=$('aname').value.normaliz
 $('aform').onsubmit=e=>{e.preventDefault();sign(false)};$('anew').onclick=()=>sign(true);
 $('asee').onchange=()=>{$('apass').type=$('asee').checked?'text':'password'};
 $('me').onclick=()=>{$('accth').textContent=acct?acct.name:'登入';$('aform').hidden=!!acct;$('ain2').hidden=!acct;$('aerr').textContent='';
- if(acct)$('who').textContent=!cloud||unsaved()?'最近的變動還沒存到帳號，連上網路會自動補存。':'籌碼和戰績都存在這個帳號裡，換裝置登入也在。';$('acct').showModal()};
+ if(acct)$('who').textContent=!cloud||unsaved()?'最近的變動還沒存到帳號，連上網路會自動補存。':'籌碼和統計都存在這個帳號裡，換裝置登入也在。';$('acct').showModal()};
 $('aclose').onclick=()=>$('acct').close();$('acct').onclick=e=>{if(e.target==$('acct'))$('acct').close()};
 $('aout').onclick=async()=>{$('aout').disabled=true;label('aout','登出中');await Promise.race([sync(),new Promise(k=>setTimeout(k,4000))]);cloud=null;if(au)await A.signOut(au).catch(()=>{});use(null);$('aout').disabled=false;label('aout','登出');$('acct').close()};
 addEventListener('online',()=>cloud?sync():0);
@@ -596,31 +716,65 @@ async function connect(){badge();
  A.onAuthStateChanged(au,u=>{if(signing)return;if(!u){if(acct){cloud=null;use(null)}}else if(cloud?.uid!=u.uid){cloud=null;back(u)}})}
 
 
-function home(){$('purse').innerHTML=`${FISH}<b>${acct&&!W.base?'…':num(W.chips)}</b>`;
+function home(){$('purse').innerHTML=`${FISH}<b>${acct&&!W.base?'…':num(W.chips)}</b><a href="#medals" class="tins" aria-label="魚罐頭">${CAN}<i class="cans">${num(cans())}</i></a>`;fitPurse();
  $('games').innerHTML=GAMES.map(g=>`<li>${g.soon?'<button class="game soon">':`<a class="game${g.dark?' soon':''}" href="#${g.id}">`}${g.big?`<span class="big" aria-hidden="true">${g.big}</span>`:''}${g.art}<span class="name"><b>${g.name}</b><small>${g.line}</small></span>${g.soon?'</button>':'</a>'}</li>`).join('')}
 // 碰到轉盤那張牌，上面的轉盤會轉
 let turn=0;$('games').onpointerover=e=>{if(e.target.closest('.soon')?.contains(e.relatedTarget))return;const w=e.target.closest('.soon')?.querySelector('.spin');if(w)w.style.transform=`rotate(${turn+=720+Math.random()*360}deg)`};
-/* ===== 戰績：每個遊戲一張。新遊戲把自己的統計物件加進 BOOKS 就會出現 ===== */
+/* ===== 統計：每個遊戲一張。新遊戲把自己的統計物件加進 BOOKS 就會出現 ===== */
 const BOOKS={blackjack:()=>L,roulette:()=>({...Q,push:0,tn:Q.n})},EXTRA={roulette:s=>[['最高倍率',s.x?s.x+' 倍':'—'],['中 25 倍',num(s.jack)]],blackjack:s=>[['五張免戰',num(s.five)],['天然 21 點局',num(s.nat)]]};
 const plus=v=>(v>0?'+':v<0?'−':'')+num(Math.abs(v));
-const VER='2026/12/24 16:50';$('ver').textContent='版本 '+VER;
+const VER='2026/12/24 22:15';$('ver').textContent='版本 '+VER;
 let mode=load('statmode','all');
 $('modes').onclick=e=>{const b=e.target.closest('.btn');if(!b)return;mode=b==$('modes').firstElementChild?'run':'all';save('statmode',mode);sheets()};
 // 這一局的數字＝累計－這一局開始時的累計
-const runOf=(s,p)=>{const o={...s},b=W.b||{},c=W.c||{};for(const k in s)if(BASE.includes(p+k))o[k]=k=='net'?s[k]-(b[p+k]||0):Math.max(0,s[k]-(b[p+k]||0));o.top=c[p+'top']||0;o.streak=c[p+'streak']||0;o.x=c[p+'x']||0;if(p)o.tn=o.n;return o};
+const runOf=(s,p)=>{const o={...s},b=W.b||{},c=W.c||{};for(const k in s)if(BASE.includes(p+k))o[k]=k=='net'?s[k]-(b[p+k]||0):Math.max(0,s[k]-(b[p+k]||0));o.top=c[p+'top']||0;o.streak=c[p+'streak']||0;o.x=c[p+'x']||0;for(const k of['maxb','loss','ties','ls'])o[k]=c[p+k]||0;if(p)o.tn=o.n;return o};
+// 每張統計都有的項目。之後要加新的，加在這裡，帳號、單局、每個遊戲就會一起出現
+// 更新前沒記到的顯示「—」，不寫成 0
+const COMMON=s=>{const no=(v,had)=>!v&&had?'—':num(v||0);return{總下注:num(s.bet),最高下注:no(s.maxb,s.n),最大獲利:num(s.top),最大虧損:no(s.loss,s.lose),最長連勝:num(s.streak),最長連敗:no(s.ls,s.lose),最長連續平手:no(s.ties,s.push)}};
+// 兩個遊戲合起來：次數相加，最高紀錄取比較大的。連勝、連敗、平手是各遊戲自己連的
+const records=one=>{const a=[L,BOOKS.roulette()].map((s,i)=>one?runOf(s,i?'r_':''):s),t={};for(const k of['n','lose','push','bet','net'])t[k]=a[0][k]+a[1][k];for(const k of['maxb','loss','top','streak','ls','ties'])t[k]=Math.max(a[0][k]||0,a[1][k]||0);if(!one)t.maxb=Math.max(t.maxb,K('bet'));
+ const c=COMMON(t);return'<div class="recs">'+[['總獲利',plus(t.net)],...['總下注','最大獲利','最大虧損','最高下注','最長連續平手','最長連勝','最長連敗'].map(k=>[k,c[k]])].map(([a,b])=>`<div class="rec"><dt>${a}</dt><dd${b.length>13?' class="xs"':b.length>9?' class="s"':''}>${b}</dd></div>`).join('')+'</div>'};
 function sheets(){let sum=0;const one=mode=='run';[...$('modes').children].forEach((b,i)=>{const on=one==!i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const who=acct?acct.name:'訪客';$('owner').textContent=who;$('owner').className=[...who].reduce((a,c)=>a+(c>'\xff'?2:1),0)>10?'long':'';
- $('total').innerHTML=`<div><dt>破產次數</dt><dd>${num(W.broke||0)}</dd></div><div><dt>餘額</dt><dd>${FISH}${num(W.chips)}</dd></div>${one?`<p>${over()?'這一局已經破產，下一場開始會重新統計。':'從有籌碼玩到破產算一局。'}</p>`:''}${acct?'':'<p>登入之後，戰績會跟著帳號走。</p>'}`;
+ $('total').innerHTML=`<div><dt>破產次數</dt><dd>${num(W.broke||0)}</dd></div><div><dt>餘額</dt><dd>${FISH}${num(W.chips)}</dd></div>${records(one)}${one?`<p>${over()?'這一局已經破產，下一場開始會重新統計。':'從有籌碼玩到破產算一局。'}</p>`:''}${acct?'':'<p>登入之後，統計會跟著帳號走。</p>'}`;
  $('sheets').innerHTML=GAMES.map(g=>{const all=BOOKS[g.id]?.(),s=one&&all?runOf(all,g.id=='roulette'?'r_':''):all;
   if(!s||!s.n)return`<section class="sheet"><h2>${g.name}</h2><p class="dim">${g.soon?'即將推出':one?'這一局還沒玩過。':'還沒玩過，打完第一場就會開始統計。'}</p>${g.soon?'':`<a class="btn" href="#${g.id}"><span>去玩一場</span></a>`}</section>`;
   sum+=s.net;const wl=s.win+s.lose,seg=(c,v)=>v?`<i class="${c}" style="flex-grow:${v}"></i>`:'',k=(c,t,v)=>`<div><dt><i class="${c}"></i>${t}</dt><dd>${num(v)}</dd></div>`,old=s.n-s.tn;
-  const more=[['勝率',wl?(s.win/wl*100).toFixed(1)+'%':'—'],['最長連勝',num(s.streak)],['單場最多贏',num(s.top)],['總下注',num(s.bet)],...(EXTRA[g.id]?.(s)||[])];
+  const more=[['勝率',wl?(s.win/wl*100).toFixed(1)+'%':'—'],...Object.entries(COMMON(s)).filter(([k])=>k!='最長連續平手'||g.id!='roulette'),...(EXTRA[g.id]?.(s)||[])];
   return`<section class="sheet"><div class="name2"><h2>${g.name}</h2><span>${num(s.n)}<small>場</small></span></div><p class="dim">總獲利</p><div class="net${Math.abs(s.net)>=1e6?' long':''}">${FISH}${plus(s.net)}</div>
 <div class="wld" aria-hidden="true">${seg('w',s.win)+seg('p',s.push)+seg('l',s.lose)}</div><dl class="key">${k('w','勝場',s.win)+k('p','和局',s.push)+k('l','敗場',s.lose)}</dl>
-<dl class="more">${more.map(([a,b])=>`<div><dt>${a}</dt><dd${b.length>9?' class="big huge"':b.length>7?' class="big"':''}>${b}</dd></div>`).join('')}</dl><p class="dim" style="margin-top:20px;font-size:14px">勝率＝勝場÷（勝場＋敗場），和局不算。${old>0?`獲利、下注、連勝和單場最多贏是新加的統計，不含先前的 ${num(old)} 場。`:''}</p></section>`}).join('');
+<dl class="more">${more.map(([a,b])=>`<div><dt>${a}</dt><dd${b.length>9?' class="big huge"':b.length>7?' class="big"':''}>${b}</dd></div>`).join('')}</dl><p class="dim" style="margin-top:20px;font-size:14px">勝率＝勝場÷（勝場＋敗場），和局不算。${old>0?`獲利、下注和各項最高紀錄是新加的統計，不含先前的 ${num(old)} 場。`:''}</p></section>`}).join('');
  mood($('judge'),sum>0?'sad':sum<0?'happy':'idle')} // 你賺牠就哭，你虧牠就笑
+/* ===== 成就頁 ===== */
+const money=()=>{for(const el of document.querySelectorAll('.cans'))el.textContent=num(cans())};
+for(const el of document.querySelectorAll('.canico'))el.outerHTML=CAN;
+const big=n=>n>=1e8?num(n/1e8)+' 億':num(n/1e4).replace(/,/g,'')+' 萬';
+function medals(){money();const cats=[...new Set(ACH.map(a=>a.cat))];
+ $('mcount').textContent=`解開 ${ACH.filter(gotLv).length}／${ACH.length} 個`;
+ $('medals').innerHTML=cats.map(c=>`<h2>${c}</h2>`+ACH.filter(a=>a.cat==c).map(a=>{const l=gotLv(a),t=a.type,v=a.v();
+  const dark=!l&&a.secret||t=='tier'&&a.hide&&l+1>=a.hide&&l<a.at.length,full=t=='tier'?l>=a.at.length:t=='count'&&!a.step&&l>0;
+  let goal='',part=null,prize=0;
+  if(t=='tier'){const n=full?a.at.at(-1):a.at[l];goal=a.text(n);prize=a.can[l];if(a.now&&!full)part=[Math.min(a.now(),n),n,'']}
+  else if(t=='digit'){goal=`${a.text} ${big(10**(l+5))}`;prize=l?a.more:a.can}
+  else{const n=full?a.first:l?a.first+l*a.step:a.first;goal=a.text+(n>1?` ${num(n)} ${a.unit}`:'');prize=l?a.more:a.can;if(!full&&n>1)part=[Math.min(v,n),n,a.unit]}
+  if(dark){goal='？？？';part=null}
+  const rn=l?ROMAN(l):'',seal=l?(multi(a)?rn:'✓'):'';
+  return`<div class="medal${l?' got':''}"><span class="seal${rn.length>4?' xs':rn.length>2?' s':''}" aria-hidden="true">${seal}</span><div><b>${!l&&a.secret?'？？？':a.name+(l&&multi(a)?' '+rn:'')}</b><p>${full?goal:(l?'下一級：':'')+(!l&&a.secret?'隱藏成就，解開才知道':goal)}${part?`，目前 ${num(part[0])}`:''}</p>${part?`<div class="track"><i style="width:${(100*part[0]/part[1]).toFixed(1)}%"></i></div>`:''}</div>${full?'<span class="prize end">完成</span>':`<span class="prize">${CAN}${dark?'？':'+'+prize}</span>`}</div>`}).join('')).join('')}
+
+/* ===== 造型商店 ===== */
+const dayText=d=>d.split('-').map(Number).join('/');
+function shop(){money();mood($('mirror'),'idle');dress($('mirror'));
+ const list=SHOP.filter(x=>owns(x)||!x.until||today()<=x.until);
+ $('wares').innerHTML=list.map(x=>{const mine=owns(x),on=W.wear==x.id,poor=!mine&&cans()<x.price;
+  return`<li><span class="cat model" data-item="${x.id}" aria-hidden="true"></span><b>${x.name}</b><p>${mine?(on?'咪咪正戴著':'已經擁有'):(x.price?`${num(x.price)} 罐`:'免費')+(x.until?`，開放到 ${dayText(x.until)}`:'')}</p><button class="btn" data-buy="${x.id}"${poor?' disabled':''}><span>${mine?(on?'脫下':'戴上'):poor?'罐頭不夠':x.price?'購買並戴上':'免費領取並戴上'}</span></button></li>`}).join('')||'<li><p>現在沒有上架的造型，過一陣子再來看看。</p></li>';
+ for(const el of $('wares').querySelectorAll('.model')){mood(el,'idle');dress(el,el.dataset.item)}}
+$('wares').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b)return;const x=SHOP.find(s=>s.id==b.dataset.buy);
+ if(!owns(x)){if(cans()<x.price||x.until&&today()>x.until)return shop();(W.o??={})[x.id]=1;W.wear=x.id}else W.wear=W.wear==x.id?'':x.id;
+ keep();soon();dressAll();shop();$('wares').querySelector(`[data-buy="${x.id}"]`)?.focus({preventScroll:true});
+ const c=$('mirror');mood(c,W.wear?'pet':'idle');c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop');setTimeout(()=>{if(c.dataset.mood=='pet')mood(c,'idle')},1000)};
+const PAGES={stats:()=>sheets(),medals,shop};
 const OPEN=GAMES.filter(g=>!g.soon);
-function route(e){const h=location.hash.slice(1),v=OPEN.find(g=>h==g.id||h.startsWith(g.id+'-'))?.id||(h=='stats'?h:'home');
- if(v==now)return;now=v;$('v-home').hidden=v!='home';$('v-stats').hidden=v!='stats';if(v=='stats')sheets();for(const g of OPEN)$('v-'+g.id).hidden=v!=g.id;
+function route(e){const h=location.hash.slice(1),v=OPEN.find(g=>h==g.id||h.startsWith(g.id+'-'))?.id||(h in PAGES?h:'home');
+ if(v==now)return;now=v;$('v-home').hidden=v!='home';for(const p in PAGES)$('v-'+p).hidden=v!=p;PAGES[v]?.();for(const g of OPEN)$('v-'+g.id).hidden=v!=g.id;
  if(v=='home'){home();nap()}
  if(v=='roulette'&&!spinning)rdraw(true);
  // 進到 21 點：上一局已結束就清桌，直接從下注開始
@@ -628,7 +782,7 @@ function route(e){const h=location.hash.slice(1),v=OPEN.find(g=>h==g.id||h.start
  if(e){scrollTo(0,0);$('v-'+v).querySelector('h1').focus({preventScroll:true})}}
 addEventListener('hashchange',route);
 readLive();
-$('fish').innerHTML=$('rfish').innerHTML=FISH;draw();route();connect();
+$('fish').innerHTML=$('rfish').innerHTML=FISH;draw();route();check();flush();connect();
 }
 </script>
 </body>
